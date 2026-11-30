@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEME Transport | Ethiopia–Djibouti & Domestic Freight Logistics</title>
+  <meta name="description" content="DEME Transport provides dry cargo transport between Ethiopia and Djibouti and on domestic Ethiopian routes, with freight coordination and partner fleet services.">
+  <meta name="theme-color" content="#0b253c">
+  <link rel="icon" type="image/png" href="/deme-logo.png">
+  <link rel="apple-touch-icon" href="/deme-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0b253c;
+      --primary-light: #163b5c;
+      --accent: #f39c12;
+      --accent-dark: #d68910;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --whatsapp: #25d366;
+      --telegram: #0088cc;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --radius: 14px;
+      --shadow-sm: 0 4px 14px rgba(11, 37, 60, 0.06);
+      --shadow-md: 0 12px 28px rgba(11, 37, 60, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+
+    .top-contact-bar {
+      background: #061726;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      padding: 8px 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .top-phones {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .top-phones a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-phones a i {
+      color: var(--accent);
+    }
+
+    .rate-manager-trigger {
+      background: rgba(243, 156, 18, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(243, 156, 18, 0.45);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .rate-manager-trigger:hover {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    header {
+      background: rgba(11, 37, 60, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 12px 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-main-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .brand-sub-title {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.89rem;
+      transition: color 0.2s ease;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(11, 37, 60, 0.9), rgba(22, 59, 92, 0.84)),
+                  url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: #fff;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 88px 20px 104px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(243, 156, 18, 0.16);
+      border: 1px solid rgba(243, 156, 18, 0.5);
+      color: #fde68a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
+      font-weight: 800;
+      max-width: 960px;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      max-width: 790px;
+      margin-bottom: 30px;
+      color: #e2e8f0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      padding: 14px 28px;
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      padding: 13px 26px;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .dashboard-strip {
+      max-width: 1180px;
+      margin: -42px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dash-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .dash-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .dash-value {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .corridors-bar {
+      max-width: 1180px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .corridors-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .corridors-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .corridors-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .route-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .route-pill {
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .route-pill i {
+      color: var(--accent);
+    }
+
+    .section-container {
+      padding: 72px 20px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      padding: 30px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      border-bottom: 4px solid var(--accent);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-card i {
+      font-size: 2.1rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .service-card h3 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .fleet-bg, .quote-bg {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .fleet-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fleet-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+    }
+
+    .fleet-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fleet-body h3 {
+      color: var(--primary);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .fleet-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .fleet-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+
+    .rates-wrapper {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .rates-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .rate-search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+    }
+
+    .rate-search-box i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .rate-search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .rate-search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .corridor-filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-tab {
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    .rates-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .rates-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 13px 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .rates-table th:first-child { border-top-left-radius: 8px; }
+    .rates-table th:last-child { border-top-right-radius: 8px; }
+
+    .rates-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .rates-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .corridor-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .rate-amount {
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .apply-route-btn {
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .apply-route-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .rates-note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .manager-card {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      border-left: 5px solid var(--primary);
+    }
+
+    .manager-photo {
+      width: 205px;
+      height: 235px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      border: 4px solid var(--accent);
+    }
+
+    .manager-quote {
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .manager-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .manager-role {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.06rem;
+    }
+
+    .manager-subrole {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .manager-logo-badge {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: #fff;
+    }
+
+    .quote-form-container {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--bg);
+      padding: 36px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+    }
+
+    .mode-switch-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .mode-tab-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab-btn i {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .mode-tab-btn strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+
+    .mode-tab-btn span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mode-tab-btn.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 4px 12px rgba(11, 37, 60, 0.08);
+    }
+
+    .agreement-banner {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .agreement-banner i {
+      color: #059669;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .partner-benefits-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+
+    .partner-benefits-box ul {
+      margin-left: 18px;
+      margin-top: 6px;
+    }
+
+    .smart-estimator-bar {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .estimator-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .estimator-item i {
+      color: var(--accent);
+      font-size: 1.25rem;
+    }
+
+    .estimator-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .bulk-bonus-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .bulk-bonus-tag.show {
+      display: inline-block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11, 37, 60, 0.1);
+    }
+
+    .total-price-input {
+      background: #eff6ff !important;
+      border: 2px solid var(--primary) !important;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .hidden-field {
+      display: none !important;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .submit-btn {
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-whatsapp { background: var(--whatsapp); }
+    .btn-telegram { background: var(--telegram); }
+    .btn-email { background: var(--primary); }
+    .btn-copy { background: #475569; }
+
+    .copy-feedback {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #15803d;
+      min-height: 22px;
+    }
+
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      color: var(--primary);
+      font-size: 1.03rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: inherit;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 22px 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .contact-bg {
+      background: #e6eef5;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      padding: 28px 20px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--primary);
+    }
+
+    .contact-card i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .contact-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .contact-card p, .contact-card a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+    }
+
+    .contact-card a:hover {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .map-box {
+      margin-top: 28px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 3px solid #fff;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 290px;
+      border: 0;
+      display: block;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 68px;
+      font-size: 0.94rem;
+    }
+
+    .floating-chat-group {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 1000;
+    }
+
+    .float-btn {
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .float-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .telegram-float { background: var(--telegram); }
+    .whatsapp-float { background: var(--whatsapp); }
+    .email-float { background: var(--primary-light); border: 1px solid rgba(255, 255, 255, 0.22); }
+
+    /* Modals (Daily Route Rates & Quick Replies) */
+    .rate-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 23, 38, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .rate-modal-backdrop.open {
+      display: flex;
+    }
+
+    .rate-modal-card {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      border-top: 5px solid var(--accent);
+    }
+
+    .rate-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rate-modal-header h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .close-modal-btn {
+      background: #f1f5f9;
+      color: var(--primary);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .rate-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .rate-editor-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .rate-editor-row input {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .add-route-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: #eff6ff;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 16px;
+    }
+
+    .add-route-box input, .add-route-box select {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-save-rates {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset-rates {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-io-rates {
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .btn-io-rates:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-del-route {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Quick Reply Cards */
+    .qr-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .qr-inputs-grid input {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .qr-template-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .qr-template-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .qr-template-preview {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      resize: vertical;
+    }
+
+    .qr-card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .qr-mini-btn {
+      border: none;
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @media (max-width: 980px) {
+      .mobile-menu-btn { display: inline-flex; }
+      nav { display: none; width: 100%; order: 4; }
+      nav.mobile-open { display: block; }
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 0 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        margin-top: 8px;
+      }
+      header { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 768px) {
+      .top-contact-bar { justify-content: center; text-align: center; }
+      .hero { min-height: 430px; padding: 70px 16px 86px; }
+      .dashboard-strip { margin-top: 18px; }
+      .quote-form-container, .rates-wrapper { padding: 22px 15px; }
+      .mode-switch-tabs { grid-template-columns: 1fr; }
+      .manager-card { grid-template-columns: 1fr; text-align: center; padding: 24px 18px; }
+      .manager-photo { width: 170px; height: 195px; margin: 0 auto; }
+      .manager-footer-row { justify-content: center; }
+      .floating-chat-group { bottom: 12px; right: 12px; gap: 6px; }
+      .float-btn { padding: 8px 11px; font-size: 0.78rem; }
+      .rate-editor-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-contact-bar">
+    <span class="top-badge"><i class="fas fa-shield-check"></i> Grade-1 Dry Freight • Ethiopia–Djibouti & Domestic</span>
+    <div class="top-phones">
+      <a href="tel:+251967555558"><i class="fas fa-phone-alt"></i> +251 967 555 558</a>
+      <a href="tel:+251967555552"><i class="fas fa-phone-alt"></i> +251 967 555 552</a>
+      <button type="button" class="rate-manager-trigger" onclick="openQuickReplyModal()">
+        <i class="fas fa-reply-all"></i>
+        <span>Quick Replies</span>
+      </button>
+      <button type="button" class="rate-manager-trigger" onclick="openRateModal()">
+        <i class="fas fa-sliders-h"></i>
+        <span>Daily Rates</span>
+      </button>
+    </div>
+  </div>
+
+  <header>
+    <a href="#home" class="logo">
+      <img src="/deme-logo.png"
+           onerror="this.onerror=null;this.src='https://placehold.co/96x96/0b253c/f39c12?text=DEME';"
+           alt="Deme Transport Logo"
+           class="brand-logo-img">
+      <div>
+        <span class="brand-main-title" data-i18n="brandShort">DEME TRANSPORT</span>
+        <span class="brand-sub-title" data-i18n="brandTagline">Grade-1 Cross-Border Freight</span>
+      </div>
+    </a>
+
+    <div class="nav-right">
+      <div class="lang-switcher" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" onclick="setLanguage('en', this)">EN</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('am', this)">አማርኛ</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('om', this)">Afaan Oromoo</button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#home" onclick="closeMobileMenu()" data-i18n="navHome">Home</a></li>
+        <li><a href="#services" onclick="closeMobileMenu()" data-i18n="navServices">Services</a></li>
+        <li><a href="#rates" onclick="closeMobileMenu()" data-i18n="navRates">Route Rates</a></li>
+        <li><a href="/track.html" onclick="closeMobileMenu()">Track Shipment</a></li>
+        <li><a href="#fleet" onclick="closeMobileMenu()" data-i18n="navFleet">Fleet</a></li>
+        <li><a href="#manager" onclick="closeMobileMenu()" data-i18n="navManager">Management</a></li>
+        <li><a href="#quote" onclick="closeMobileMenu()" data-i18n="navQuote">Submit Cargo</a></li>
+        <li><a href="#faq" onclick="closeMobileMenu()" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#contact" onclick="closeMobileMenu()" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-pill">
+      <i class="fas fa-award"></i>
+      <span data-i18n="heroBadge">Ministry Registered • Cross-Border & Domestic Dry Cargo</span>
+    </div>
+    <h1 data-i18n="heroTitle">Deme Cross Border Grade-1 Dry Freight Private Transport</h1>
+    <p data-i18n="heroSubtitle">We coordinate dry cargo transport on the Ethiopia–Djibouti corridor and domestic Ethiopian routes. Shipment terms are confirmed before dispatch.</p>
+    <div class="hero-buttons">
+      <a href="#quote" class="btn-primary" data-i18n="heroBtnPrimary">Submit Cargo & Rate Offer</a>
+      <a href="#rates" class="btn-outline" data-i18n="heroBtnSecondary">View Route Rates</a>
+    </div>
+  </section>
+
+  <section class="dashboard-strip" aria-label="Quick Overview Dashboard">
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <div class="dash-icon-box"><i class="fas fa-award"></i></div>
+        <div>
+          <div class="dash-label" data-i18n="dashGradeLabel">Online Ministry Registration</div>
+          <div class="dash-value" data-i18n="dashGradeVal">Grade-1 Dry Freight</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-icon-box"><i class="fas fa-file-shield"></i></div>
+        <div>
+          <div class="dash-label" data-i18n="dashInsuranceLabel">Cargo Protection</div>
+          <div class="dash-value" data-i18n="dashInsuranceVal">Cargo Insurance by Agreement</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-icon-box"><i class="fas fa-id-card"></i></div>
+        <div>
+          <div class="dash-label" data-i18n="dashPassLabel">Contracted Trucks & Drivers</div>
+          <div class="dash-value" data-i18n="dashPassVal">Cross-Border IDs</div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-icon-box"><i class="fas fa-file-invoice-dollar"></i></div>
+        <div>
+          <div class="dash-label" data-i18n="dashCommissionLabel">Exit dispatch, side plate & cash receipts</div>
+          <div class="dash-value" data-i18n="dashCommissionVal">Cargo Allocation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="corridors-bar" aria-label="Operating Corridors and Hubs">
+    <div class="corridors-box">
+      <div>
+        <div class="corridors-title" data-i18n="corridorsTitle">Active Corridors & Service Hubs</div>
+        <div class="corridors-sub" data-i18n="corridorsSub">Cross-border dry cargo corridors and domestic dispatch from Adama & Addis Ababa across Ethiopia.</div>
+      </div>
+      <div class="route-tags">
+        <span class="route-pill"><i class="fas fa-route"></i> <span data-i18n="corridorDjibouti">Djibouti Corridor</span></span>
+        <span class="route-pill"><i class="fas fa-map-marker-alt"></i> <span data-i18n="hubAdamaAddis">Adama & Addis Ababa</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container" id="services">
+    <div class="section-title">
+      <h2 data-i18n="servicesTitle">Our Core Services</h2>
+      <p data-i18n="servicesSubtitle">Safe dry freight transportation with cargo insurance according to agreed policy terms and cargo allocation.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-globe-africa"></i>
+        <h3 data-i18n="srv1Title">Cross-Border Freight</h3>
+        <p data-i18n="srv1Desc">Transporting import and export dry goods along the Ethiopia–Djibouti corridor and domestic Ethiopian routes with customs compliance and coordination.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-truck-loading"></i>
+        <h3 data-i18n="srv2Title">Domestic Dry Cargo</h3>
+        <p data-i18n="srv2Desc">Distributing commercial, agricultural, construction, and industrial goods across Ethiopia from all directions.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-shield-alt"></i>
+        <h3 data-i18n="srv3Title">Fleet & Partner Logistics</h3>
+        <p data-i18n="srv3Desc">Coordinating well-operating trucks and partner vehicles to ensure sufficient capacity and timely delivery.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-route"></i>
+        <h3 data-i18n="srv4Title">Advisory, Training & Commission Work</h3>
+        <p data-i18n="srv4Desc">We provide full cargo allocation; for partners working under contract, we handle and coordinate exit dispatch, cash receipts, and related work on commission.</p>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-file-shield"></i>
+        <h3 data-i18n="srv5Title">Cargo Insurance Coordination</h3>
+        <p data-i18n="srv5Desc">Insurance availability, coverage limits, and exclusions are confirmed for each shipment under the applicable policy and contract.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container" id="rates" style="padding-top: 10px;">
+    <div class="section-title">
+      <h2 data-i18n="ratesTitle">Daily Route Rate Reference (Per Quintal)</h2>
+      <p data-i18n="ratesSubtitle">Select a route below to load it into the cargo offer form. Final rates are confirmed by the company.</p>
+    </div>
+
+    <div class="rates-wrapper">
+      <div class="rates-toolbar">
+        <div class="rate-search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="routeSearchInput" oninput="renderRouteTable()" placeholder="Search route (e.g. Djibouti, Adama, Addis)...">
+        </div>
+
+        <div class="corridor-filter-tabs">
+          <button type="button" class="filter-tab active" onclick="filterCorridor('all', this)" data-i18n="tabAll">All Routes</button>
+          <button type="button" class="filter-tab" onclick="filterCorridor('djibouti', this)" data-i18n="tabDjibouti">Djibouti</button>
+          <button type="button" class="filter-tab" onclick="filterCorridor('domestic', this)" data-i18n="tabDomestic">Domestic</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="rates-table">
+          <thead>
+            <tr>
+              <th data-i18n="thCorridor">Corridor</th>
+              <th data-i18n="thOrigin">Origin</th>
+              <th data-i18n="thDestination">Destination</th>
+              <th data-i18n="thRate">Daily Rate / Quintal (ETB)</th>
+              <th data-i18n="thAction">Action</th>
+            </tr>
+          </thead>
+          <tbody id="routeRatesBody"></tbody>
+        </table>
+      </div>
+      <p class="rates-note" data-i18n="ratesDisclaimer">* Daily reference rates can be updated anytime via Daily Rates. Final dispatch occurs once rate and terms are agreed by phone.</p>
+    </div>
+  </section>
+
+  <div class="fleet-bg" id="fleet">
+    <section class="section-container">
+      <div class="section-title">
+        <h2 data-i18n="fleetTitle">Fleet & Operational Capacity</h2>
+        <p data-i18n="fleetSubtitle">Reliable dry freight units and partner network built for long-haul corridor and domestic routes.</p>
+      </div>
+
+      <div class="fleet-grid">
+        <div class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1586191582112-1b6a2f6f0f0f?auto=format&fit=crop&w=900&q=80"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80';"
+               alt="Heavy Dry Cargo Truck Fleet"
+               class="fleet-img">
+          <div class="fleet-body">
+            <div>
+              <h3 data-i18n="fleet1Title">Heavy Dry Freight Trucks</h3>
+              <p data-i18n="fleet1Desc">Equipped and maintained for high-demand import/export and domestic dry cargo hauling across Ethiopian highways and corridors.</p>
+            </div>
+            <div class="fleet-meta" data-i18n="fleet1Meta">Cargo handling • Corridor coordination</div>
+          </div>
+        </div>
+
+        <div class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80';"
+               alt="Associate Partner Vehicles"
+               class="fleet-img">
+          <div class="fleet-body">
+            <div>
+              <h3 data-i18n="fleet2Title">Contracted Associate Fleet</h3>
+              <p data-i18n="fleet2Desc">Partner dry truck owners working under contract benefit from cargo allocation, exit dispatch, cash receipts, and cross-border ID support.</p>
+            </div>
+            <div class="fleet-meta" data-i18n="fleet2Meta">Transparent Commission • Dispatch & Receipts</div>
+          </div>
+        </div>
+
+        <div class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80';"
+               alt="Cargo Monitoring and Compliance"
+               class="fleet-img">
+          <div class="fleet-body">
+            <div>
+              <h3 data-i18n="fleet3Title">Compliance & Trip Coordination</h3>
+              <p data-i18n="fleet3Desc">Registered online with the Ministry of Transport and Logistics with structured dispatch coordination from Adama and Addis Ababa.</p>
+            </div>
+            <div class="fleet-meta" data-i18n="fleet3Meta">Grade-1 Registered • Origin to Destination</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="manager">
+    <section class="section-container">
+      <div class="section-title">
+        <h2 data-i18n="managerTitle">Message from Ato Demelash Adefirs</h2>
+        <p data-i18n="managerSubtitle">Reliable cargo allocation, trip coordination, and trusted partnership for clients.</p>
+      </div>
+
+      <div class="manager-card">
+        <div>
+          <img src="/assets/manager.jpg"
+               onerror="this.onerror=null;this.src='manager.jpg';"
+               alt="Demelash Adefirs - General Manager"
+               class="manager-photo"
+               data-i18n-alt="managerPhotoAlt">
+        </div>
+
+        <div>
+          <p class="manager-quote" data-i18n="managerQuote">
+            "The cargo you ship is your business capital, your timeliness, and your reputation. At Deme Cross Border Grade-1 Dry Freight Transport, our company provides cargo insurance subject to the agreed policy and contract so your goods move from origin to destination with complete protection and accountability. By providing full cargo allocation and handling exit slips, cash receipts, and related work on commission with transparency and integrity for contracted partners, we support your growth—and because our certificate of competence is registered online with the Ministry of Transport and Logistics, we issue cross-border IDs for both contracted trucks and drivers without unnecessary delay."
+          </p>
+          <div class="manager-footer-row">
+            <div>
+              <div class="manager-role" data-i18n="managerRole">Demelash Adefirs — General Manager</div>
+              <div class="manager-subrole" data-i18n="managerSubrole">Deme Cross Border Grade-1 Dry Freight Transport — Serving Adama, Addis Ababa & All Ethiopia</div>
+            </div>
+            <img src="/deme-logo.png"
+                 onerror="this.onerror=null;this.src='https://placehold.co/128x128/0b253c/f39c12?text=DEME';"
+                 alt="Deme Transport Logo"
+                 class="manager-logo-badge">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="quote-bg" id="quote">
+    <section class="section-container">
+      <div class="section-title">
+        <h2 data-i18n="quoteTitle">Submit Cargo Offer & Proposed Rate</h2>
+        <p data-i18n="quoteSubtitle">Enter your cargo type, quantity, proposed rate per quintal, and exact origin/destination addresses. We will review your offer and call you to confirm before dispatch.</p>
+      </div>
+
+      <datalist id="routeLocations">
+        <option value="Djibouti Port">
+        <option value="Berbera / Togochale">
+        <option value="Metema / Gallabat">
+        <option value="Addis Ababa">
+        <option value="Adama">
+        <option value="Modjo Dry Port">
+        <option value="Hawassa">
+        <option value="Mekelle">
+        <option value="Bahir Dar">
+        <option value="Dire Dawa">
+        <option value="Gondar">
+        <option value="Jimma">
+      </datalist>
+
+      <div class="quote-form-container">
+        <div class="mode-switch-tabs">
+          <button type="button" id="tabBtnFreight" class="mode-tab-btn active" onclick="switchInquiryMode('freight')">
+            <i class="fas fa-boxes-stacked"></i>
+            <div>
+              <strong data-i18n="modeFreightTitle">Shipper / Cargo Offer</strong>
+              <span data-i18n="modeFreightSub">Request insured Grade-1 trucks & propose rate</span>
+            </div>
+          </button>
+
+          <button type="button" id="tabBtnPartner" class="mode-tab-btn" onclick="switchInquiryMode('partner')">
+            <i class="fas fa-truck-moving"></i>
+            <div>
+              <strong data-i18n="modePartnerTitle">Truck Owner / Partner</strong>
+              <span data-i18n="modePartnerSub">Join fleet for cargo allocation, exit slip & IDs</span>
+            </div>
+          </button>
+        </div>
+
+        <input type="hidden" id="serviceType" value="freight">
+
+        <div class="agreement-banner">
+          <i class="fas fa-circle-check"></i>
+          <span data-i18n="agreementBanner">Ready Grade-1 trucks available today • Cargo insurance terms confirmed per contract • Immediate dispatch upon phone confirmation.</span>
+        </div>
+
+        <div id="partnerBenefitsBox" class="partner-benefits-box hidden-field">
+          <strong data-i18n="partnerBenefitsHeading">Contracted Associate Truck Benefits:</strong>
+          <ul>
+            <li data-i18n="partnerBen1">Continuous cargo allocation along Ethiopia–Djibouti & domestic Ethiopia routes</li>
+            <li data-i18n="partnerBen2">Exit dispatch, side plate & cash receipts handled transparently on commission</li>
+            <li data-i18n="partnerBen3">Cross-border IDs issued promptly for trucks & drivers via Ministry registration</li>
+          </ul>
+        </div>
+
+        <div id="smartEstimatorBar" class="smart-estimator-bar freight-field">
+          <div class="estimator-item">
+            <i class="fas fa-truck"></i>
+            <div>
+              <span style="font-size:0.84rem;color:var(--muted);display:block;" data-i18n="estTruckLabel">Estimated Trucks Needed (400 Qtl / Truck):</span>
+              <span id="estimatedTruckCount" class="estimator-badge">1 Truck</span>
+            </div>
+          </div>
+          <span id="bulkBonusTag" class="bulk-bonus-tag" data-i18n="bulkBonusText">Bulk Volume (2+ Trucks): Eligible for Priority Contract Rate</span>
+        </div>
+
+        <form id="quoteForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="clientName" data-i18n="lblName">Shipper Name or Company *</label>
+              <input type="text" id="clientName" required>
+            </div>
+
+            <div class="form-group">
+              <label for="clientPhone" data-i18n="lblPhone">Phone Number (For Confirmation Call) *</label>
+              <input type="tel" id="clientPhone" required>
+            </div>
+
+            <!-- Partner Fields -->
+            <div class="form-group partner-field hidden-field">
+              <label for="truckCount" data-i18n="lblTruckCount">Number of Trucks *</label>
+              <input type="number" id="truckCount" min="1" step="1">
+            </div>
+
+            <div class="form-group partner-field hidden-field">
+              <label for="truckCapacity" data-i18n="lblTruckCapacity">Truck Type & Capacity *</label>
+              <select id="truckCapacity">
+                <option value="400 Qtl Trailer / Heavy Truck">400 Qtl Heavy Truck & Trailer (ባለ ተሳቢ)</option>
+                <option value="200-300 Qtl Sino / Euro Truck">200–300 Qtl Heavy Truck (ሲኖትራክ / ዩሮ ትራከር)</option>
+                <option value="100-150 Qtl FSR / Medium Truck">100–150 Qtl Medium Truck (FSR)</option>
+              </select>
+            </div>
+
+            <div class="form-group partner-field hidden-field">
+              <label for="preferredCorridor" data-i18n="lblPreferredCorridor">Preferred Operating Corridor *</label>
+              <select id="preferredCorridor">
+                <option value="Djibouti Corridor">Djibouti Corridor (የጅቡቲ መስመር)</option>
+                <option value="Domestic Ethiopia">Domestic Routes (የሀገር ውስጥ)</option>
+              </select>
+            </div>
+
+            <!-- Shipper / Freight Fields -->
+            <div class="form-group freight-field">
+              <label for="origin" data-i18n="lblOrigin">Origin City / Corridor *</label>
+              <input type="text" id="origin" list="routeLocations" required>
+            </div>
+
+            <div class="form-group freight-field">
+              <label for="originAddress" data-i18n="lblOriginAddress">Origin Specific Address / Warehouse *</label>
+              <input type="text" id="originAddress" required>
+            </div>
+
+            <div class="form-group freight-field">
+              <label for="destination" data-i18n="lblDestination">Destination City / Corridor *</label>
+              <input type="text" id="destination" list="routeLocations" required>
+            </div>
+
+            <div class="form-group freight-field">
+              <label for="destinationAddress" data-i18n="lblDestinationAddress">Destination Specific Address / Delivery Point *</label>
+              <input type="text" id="destinationAddress" required>
+            </div>
+
+            <div class="form-group freight-field">
+              <label for="cargoType" data-i18n="lblCargo">Cargo Type *</label>
+              <input type="text" id="cargoType" required>
+            </div>
+
+            <div class="form-group freight-field">
+              <label for="totalQuintals" data-i18n="lblTotalQuintals">Total Quintals to Ship *</label>
+              <input type="number" id="totalQuintals" min="1" step="any" oninput="calculateTotal()" required>
+            </div>
+
+            <div class="form-group freight-field">
+              <label for="ratePerQuintal" data-i18n="lblRatePerQuintal">Your Offered Rate per 1 Quintal (ETB) *</label>
+              <input type="number" id="ratePerQuintal" min="1" step="any" oninput="calculateTotal()" required>
+            </div>
+
+            <div class="form-group freight-field">
+              <label for="totalPrice" data-i18n="lblTotalPrice">Total Offered Freight Amount (ETB) [Auto]</label>
+              <input type="text" id="totalPrice" class="total-price-input" readonly value="0.00 ETB">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label for="notes" data-i18n="lblNotes">Additional Details (Loading date, packaging, exit slip, receipt, plate no.)</label>
+            <textarea id="notes" rows="3"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="submit-btn btn-whatsapp" onclick="submitQuote('whatsapp')">
+              <i class="fab fa-whatsapp"></i>
+              <span data-i18n="btnSendWhatsApp">Send via WhatsApp</span>
+            </button>
+
+            <button type="button" class="submit-btn btn-telegram" onclick="submitQuote('telegram')">
+              <i class="fab fa-telegram-plane"></i>
+              <span data-i18n="btnSendTelegram">Send via Telegram</span>
+            </button>
+
+            <button type="button" class="submit-btn btn-email" onclick="submitQuote('email')">
+              <i class="fas fa-envelope"></i>
+              <span data-i18n="btnSendEmail">Send via Email</span>
+            </button>
+
+            <button type="button" class="submit-btn btn-copy" onclick="copyQuoteSummary()">
+              <i class="fas fa-copy"></i>
+              <span data-i18n="btnCopyText">Copy Summary</span>
+            </button>
+          </div>
+          <div id="copyFeedback" class="copy-feedback" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <section class="section-container" id="faq">
+    <div class="section-title">
+      <h2 data-i18n="faqTitle">Frequently Asked Questions (FAQ)</h2>
+      <p data-i18n="faqSubtitle">Answers to common questions about our transport, insurance coverage, cargo allocation, and commission services.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq1Q">Which routes do you operate on?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p data-i18n="faq1A">We conduct cross-border dry freight along the Ethiopia–Djibouti corridor and domestic Ethiopian routes as well as domestic freight connecting Adama, Addis Ababa, and major regional towns.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq2Q">How do cargo allocation and commission work operate?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p data-i18n="faq2A">Our company provides full cargo allocation. For partners working with us under contract, we handle exit dispatch, cash receipts, and related services on commission.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq3Q">Does the shipped cargo have insurance coverage?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p data-i18n="faq3A">Insurance availability and coverage depend on the policy and contract agreed for each shipment. Please confirm the coverage before dispatch.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq4Q">Where are your offices located?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p data-i18n="faq4A">We are located at Selassie Church 2nd Floor in Adama and also operate in Addis Ababa, Ethiopia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact-bg">
+    <section class="section-container" id="contact">
+      <div class="section-title">
+        <h2 data-i18n="contactTitle">Contact Us</h2>
+        <p data-i18n="contactSubtitle">Contact us directly for any dry freight, insurance, allocation, or commission inquiry.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <i class="fas fa-phone-alt"></i>
+          <h3 data-i18n="lblPhoneCard">Phone</h3>
+          <a href="tel:+251967555558">+251 967 555 558</a>
+          <a href="tel:+251967555552">+251 967 555 552</a>
+        </div>
+
+        <div class="contact-card">
+          <i class="fas fa-envelope"></i>
+          <h3 data-i18n="lblEmailCard">Email</h3>
+          <a href="mailto:demetransport20@gmail.com">demetransport20@gmail.com</a>
+        </div>
+
+        <div class="contact-card">
+          <i class="fab fa-telegram-plane"></i>
+          <h3 data-i18n="lblTelegramCard">Telegram & WhatsApp</h3>
+          <a href="https://t.me/Demedrive" target="_blank" rel="noopener">Telegram: @Demedrive</a>
+          <a href="https://wa.me/251967555558" target="_blank" rel="noopener">WhatsApp: +251 967 555 558</a>
+        </div>
+
+        <div class="contact-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3 data-i18n="lblOfficeCard">Office</h3>
+          <p data-i18n="officeAdama">Adama, Selassie Church 2nd Floor</p>
+          <p data-i18n="officeAddis">Addis Ababa, Ethiopia</p>
+        </div>
+      </div>
+
+      <div class="map-box" aria-label="Adama Office Location Map">
+        <iframe
+          src="https://www.google.com/maps?q=Adama,Ethiopia&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="DEME Transport Adama Office Map">
+        </iframe>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:10px;font-weight:700;">
+      <a href="tel:+251967555558" style="color:#fff;text-decoration:none;">+251 967 555 558</a>
+      <a href="tel:+251967555552" style="color:#fff;text-decoration:none;">+251 967 555 552</a>
+    </div>
+    <p data-i18n="footerText">© 2026 DEME TRANSPORT SERVICE BY ROAD & DRY FREIGHT. All Rights Reserved.</p>
+  </footer>
+
+  <div class="floating-chat-group">
+    <a class="float-btn whatsapp-float" href="https://wa.me/251967555558" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+    <a class="float-btn telegram-float" href="https://t.me/Demedrive" target="_blank" rel="noopener" aria-label="Chat on Telegram">
+      <i class="fab fa-telegram-plane"></i>
+      <span>Telegram</span>
+    </a>
+    <a class="float-btn email-float" href="mailto:demetransport20@gmail.com?subject=Freight%20Inquiry%20-%20DEME%20Transport" aria-label="Send Email">
+      <i class="fas fa-envelope"></i>
+      <span>Email</span>
+    </a>
+  </div>
+
+  <!-- Daily Route Rate Modal -->
+  <div id="rateModal" class="rate-modal-backdrop" aria-hidden="true">
+    <div class="rate-modal-card">
+      <div class="rate-modal-header">
+        <h3><i class="fas fa-exchange-alt"></i> Daily Route Rate Platform</h3>
+        <button type="button" class="close-modal-btn" onclick="closeRateModal()" aria-label="Close">&times;</button>
+      </div>
+
+      <p style="font-size:0.92rem;color:var(--muted);margin-bottom:12px;">
+        Update daily per-quintal rates just like exchange rates, add new routes, or export/import JSON backup files.
+      </p>
+
+      <div class="add-route-box">
+        <select id="newRouteCorridor">
+          <option value="djibouti">Djibouti / ጅቡቲ</option>
+          <option value="domestic">Domestic / የሀገር ውስጥ</option>
+        </select>
+        <input type="text" id="newRouteOrigin" placeholder="Origin / መነሻ">
+        <input type="text" id="newRouteDest" placeholder="Destination / መድረሻ">
+        <input type="number" id="newRouteRate" placeholder="Rate / Qtl (ETB)" min="1" step="any">
+        <button type="button" class="btn-save-rates" onclick="addNewRouteRate()">+ Add Route</button>
+      </div>
+
+      <div id="rateEditorList" class="rate-editor-list"></div>
+
+      <div class="modal-footer-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-reset-rates" onclick="resetDefaultRates()">Reset Defaults</button>
+          <button type="button" class="btn-io-rates" onclick="exportRatesJSON()">
+            <i class="fas fa-download"></i> Export JSON
+          </button>
+          <button type="button" class="btn-io-rates" onclick="triggerImportRatesJSON()">
+            <i class="fas fa-upload"></i> Import JSON
+          </button>
+          <input type="file" id="importRatesFile" accept=".json,application/json" style="display:none;" onchange="handleImportRatesJSON(event)">
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-reset-rates" onclick="closeRateModal()">Close</button>
+          <button type="button" class="btn-save-rates" onclick="saveDailyRates()">Save Today's Rates</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Reply Helper Modal -->
+  <div id="quickReplyModal" class="rate-modal-backdrop" aria-hidden="true">
+    <div class="rate-modal-card">
+      <div class="rate-modal-header">
+        <h3><i class="fas fa-reply-all"></i> ፈጣን ምላሽ እና ድርድር ቅጾች (Quick Replies)</h3>
+        <button type="button" class="close-modal-btn" onclick="closeQuickReplyModal()" aria-label="Close">&times;</button>
+      </div>
+
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">
+        ከቅጹ የተሞላ መረጃ በራስ-ሰር ይገባል፤ ወይም እዚህ ቀይረው የድርድር ዋጋውን አስገብተው በአንድ ጠቅታ ይቅዱ/ይላኩ።
+      </p>
+
+      <div class="qr-inputs-grid">
+        <input type="text" id="qrName" placeholder="የደንበኛ / ባለቤት ስም" oninput="updateQuickReplyTemplates()">
+        <input type="text" id="qrOrigin" placeholder="መነሻ" oninput="updateQuickReplyTemplates()">
+        <input type="text" id="qrDest" placeholder="መድረሻ" oninput="updateQuickReplyTemplates()">
+        <input type="text" id="qrCargo" placeholder="የጭነት ዓይነት" oninput="updateQuickReplyTemplates()">
+        <input type="text" id="qrQty" placeholder="ኩንታል ብዛት" oninput="updateQuickReplyTemplates()">
+        <input type="text" id="qrRate" placeholder="ዋጋ / ኩንታል (ብር)" oninput="updateQuickReplyTemplates()">
+      </div>
+
+      <div class="qr-template-card">
+        <div class="qr-template-title">1. የአስጫኙ ዋጋ ተቀባይነት ሲኖረው (ፈጣን ማረጋገጫ)</div>
+        <textarea id="qrText1" class="qr-template-preview"></textarea>
+        <div class="qr-card-actions">
+          <button type="button" class="qr-mini-btn" style="background:#475569;" onclick="copyQrText('qrText1', 'qrStatus1')"><i class="fas fa-copy"></i> ቅዳ</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--whatsapp);" onclick="sendQrText('qrText1', 'whatsapp')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--telegram);" onclick="sendQrText('qrText1', 'telegram')"><i class="fab fa-telegram-plane"></i> Telegram</button>
+          <span id="qrStatus1" style="font-size:0.82rem;font-weight:700;color:#15803d;"></span>
+        </div>
+      </div>
+
+      <div class="qr-template-card">
+        <div class="qr-template-title">2. የአስጫኙ ዋጋ ዝቅተኛ ሲሆን (የማስተካከያ ድርድር - Counter-Offer)</div>
+        <textarea id="qrText2" class="qr-template-preview"></textarea>
+        <div class="qr-card-actions">
+          <button type="button" class="qr-mini-btn" style="background:#475569;" onclick="copyQrText('qrText2', 'qrStatus2')"><i class="fas fa-copy"></i> ቅዳ</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--whatsapp);" onclick="sendQrText('qrText2', 'whatsapp')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--telegram);" onclick="sendQrText('qrText2', 'telegram')"><i class="fab fa-telegram-plane"></i> Telegram</button>
+          <span id="qrStatus2" style="font-size:0.82rem;font-weight:700;color:#15803d;"></span>
+        </div>
+      </div>
+
+      <div class="qr-template-card">
+        <div class="qr-template-title">3. ብዙ ጭነት (2+ መኪና / ከ800 ኩንታል በላይ) ላቀረበ ደንበኛ</div>
+        <textarea id="qrText3" class="qr-template-preview"></textarea>
+        <div class="qr-card-actions">
+          <button type="button" class="qr-mini-btn" style="background:#475569;" onclick="copyQrText('qrText3', 'qrStatus3')"><i class="fas fa-copy"></i> ቅዳ</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--whatsapp);" onclick="sendQrText('qrText3', 'whatsapp')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--telegram);" onclick="sendQrText('qrText3', 'telegram')"><i class="fab fa-telegram-plane"></i> Telegram</button>
+          <span id="qrStatus3" style="font-size:0.82rem;font-weight:700;color:#15803d;"></span>
+        </div>
+      </div>
+
+      <div class="qr-template-card">
+        <div class="qr-template-title">4. መኪናቸውን በውል ለማሰራት ለጠየቁ ባለቤቶች (Partner Follow-Up)</div>
+        <textarea id="qrText4" class="qr-template-preview"></textarea>
+        <div class="qr-card-actions">
+          <button type="button" class="qr-mini-btn" style="background:#475569;" onclick="copyQrText('qrText4', 'qrStatus4')"><i class="fas fa-copy"></i> ቅዳ</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--whatsapp);" onclick="sendQrText('qrText4', 'whatsapp')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+          <button type="button" class="qr-mini-btn" style="background:var(--telegram);" onclick="sendQrText('qrText4', 'telegram')"><i class="fab fa-telegram-plane"></i> Telegram</button>
+          <span id="qrStatus4" style="font-size:0.82rem;font-weight:700;color:#15803d;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/supabase-config.js"></script>
+  <script src="/assets/js/database.js"></script>
+  <script>
+    const WHATSAPP_NUMBER = "251967555558";
+    const TELEGRAM_USERNAME = "Demedrive";
+    const COMPANY_EMAIL = "demetransport20@gmail.com";
+    const RATE_STORAGE_KEY = "deme_daily_route_rates_v1";
+
+    let currentLang = "en";
+    let activeCorridorFilter = "all";
+
+    const DEFAULT_ROUTE_RATES = [
+      { id: "r1", corridor: "djibouti", label: { en: "Djibouti", am: "ጅቡቲ", om: "Jibuutii" }, origin: "Djibouti Port", destination: "Modjo Dry Port", rate: 620 },
+      { id: "r2", corridor: "djibouti", label: { en: "Djibouti", am: "ጅቡቲ", om: "Jibuutii" }, origin: "Djibouti Port", destination: "Adama", rate: 640 },
+      { id: "r3", corridor: "djibouti", label: { en: "Djibouti", am: "ጅቡቲ", om: "Jibuutii" }, origin: "Djibouti Port", destination: "Addis Ababa", rate: 680 },
+      { id: "r6", corridor: "domestic", label: { en: "Domestic", am: "የሀገር ውስጥ", om: "Keessaa" }, origin: "Adama", destination: "Hawassa", rate: 260 },
+      { id: "r7", corridor: "domestic", label: { en: "Domestic", am: "የሀገር ውስጥ", om: "Keessaa" }, origin: "Addis Ababa", destination: "Bahir Dar", rate: 480 },
+      { id: "r8", corridor: "domestic", label: { en: "Domestic", am: "የሀገር ውስጥ", om: "Keessaa" }, origin: "Addis Ababa", destination: "Dire Dawa", rate: 390 }
+    ];
+
+    function loadDailyRates() {
+      try {
+        const saved = localStorage.getItem(RATE_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_ROUTE_RATES.map(r => ({ ...r, label: { ...r.label } }));
+    }
+
+    var dailyRates = loadDailyRates();
+
+    const translations = {
+      en: {
+        brandShort: "DEME TRANSPORT",
+        brandTagline: "Grade-1 Cross-Border Freight",
+        navHome: "Home",
+        navServices: "Services",
+        navRates: "Route Rates",
+        navFleet: "Fleet",
+        navManager: "Management",
+        navQuote: "Submit Cargo",
+        navFaq: "FAQ",
+        navContact: "Contact",
+        heroBadge: "Ministry Registered • Cross-Border & Domestic Dry Cargo",
+        heroTitle: "Deme Cross Border Grade-1 Dry Freight Private Transport",
+        heroSubtitle: "We coordinate dry cargo transport on the Ethiopia–Djibouti corridor and domestic Ethiopian routes. Shipment terms are confirmed before dispatch.",
+        heroBtnPrimary: "Submit Cargo & Rate Offer",
+        heroBtnSecondary: "View Route Rates",
+        dashGradeLabel: "Online Ministry Registration",
+        dashGradeVal: "Grade-1 Dry Freight",
+        dashInsuranceLabel: "Cargo Protection",
+        dashInsuranceVal: "Cargo Insurance by Agreement",
+        dashPassLabel: "Contracted Trucks & Drivers",
+        dashPassVal: "Cross-Border IDs",
+        dashCommissionLabel: "Exit dispatch, side plate & cash receipts",
+        dashCommissionVal: "Cargo Allocation",
+        corridorsTitle: "Active Corridors & Service Hubs",
+        corridorsSub: "Cross-border dry cargo corridors and domestic dispatch from Adama & Addis Ababa across Ethiopia.",
+        corridorDjibouti: "Djibouti Corridor",
+        corridorSomalia: "Somalia Corridor",
+        corridorSudan: "Sudan Corridor",
+        hubAdamaAddis: "Adama & Addis Ababa",
+        servicesTitle: "Our Core Services",
+        servicesSubtitle: "Safe dry freight transportation with cargo insurance according to agreed policy terms and cargo allocation.",
+        srv1Title: "Cross-Border Freight",
+        srv1Desc: "Transporting import and export dry goods along the Ethiopia–Djibouti corridor and domestic Ethiopian routes with customs compliance and coordination.",
+        srv2Title: "Domestic Dry Cargo",
+        srv2Desc: "Distributing commercial, agricultural, construction, and industrial goods across Ethiopia from all directions.",
+        srv3Title: "Fleet & Partner Logistics",
+        srv3Desc: "Coordinating well-operating trucks and partner vehicles to ensure sufficient capacity and timely delivery.",
+        srv4Title: "Advisory, Training & Commission Work",
+        srv4Desc: "We provide full cargo allocation; for partners working under contract, we handle and coordinate exit dispatch, cash receipts, and related work on commission.",
+        srv5Title: "Cargo Insurance Coordination",
+        srv5Desc: "Insurance availability, coverage limits, and exclusions are confirmed for each shipment under the applicable policy and contract.",
+        ratesTitle: "Daily Route Rate Reference (Per Quintal)",
+        ratesSubtitle: "Select a route below to load it into the cargo offer form. Final rates are confirmed by the company.",
+        searchPlaceholder: "Search route (e.g. Djibouti, Adama, Addis)...",
+        tabAll: "All Routes",
+        tabDjibouti: "Djibouti",
+        tabSomalia: "Somalia",
+        tabSudan: "Sudan",
+        tabDomestic: "Domestic",
+        btnEditDailyRates: "Update Daily Rates",
+        thCorridor: "Corridor",
+        thOrigin: "Origin",
+        thDestination: "Destination",
+        thRate: "Daily Rate / Quintal (ETB)",
+        thAction: "Action",
+        btnSelectRoute: "Use Route",
+        ratesDisclaimer: "* Daily reference rates can be updated anytime via Daily Rates. Final dispatch occurs once rate and terms are agreed by phone.",
+        fleetTitle: "Fleet & Operational Capacity",
+        fleetSubtitle: "Reliable dry freight units and partner network built for long-haul corridor and domestic routes.",
+        fleet1Title: "Heavy Dry Freight Trucks",
+        fleet1Desc: "Equipped and maintained for high-demand import/export and domestic dry cargo hauling across Ethiopian highways and corridors.",
+        fleet1Meta: "Cargo handling • Corridor coordination",
+        fleet2Title: "Contracted Associate Fleet",
+        fleet2Desc: "Partner dry truck owners working under contract benefit from cargo allocation, exit dispatch, cash receipts, and cross-border ID support.",
+        fleet2Meta: "Transparent Commission • Dispatch & Receipts",
+        fleet3Title: "Compliance & Trip Coordination",
+        fleet3Desc: "Registered online with the Ministry of Transport and Logistics with structured dispatch coordination from Adama and Addis Ababa.",
+        fleet3Meta: "Grade-1 Registered • Origin to Destination",
+        managerTitle: "Message from Ato Demelash Adefirs",
+        managerSubtitle: "Reliable cargo allocation, trip coordination, and trusted partnership for clients.",
+        managerPhotoAlt: "Demelash Adefirs - General Manager",
+        managerQuote: "\"The cargo you ship is your business capital, your timeliness, and your reputation. At Deme Cross Border Grade-1 Dry Freight Transport, our company provides cargo insurance subject to the agreed policy and contract so your goods move from origin to destination with complete protection and accountability. By providing full cargo allocation and handling exit slips, cash receipts, and related work on commission with transparency and integrity for contracted partners, we support your growth—and because our certificate of competence is registered online with the Ministry of Transport and Logistics, we issue cross-border IDs for both contracted trucks and drivers without unnecessary delay.\"",
+        managerRole: "Demelash Adefirs — General Manager",
+        managerSubrole: "Deme Cross Border Grade-1 Dry Freight Transport — Serving Adama, Addis Ababa & All Ethiopia",
+        quoteTitle: "Submit Cargo Offer & Proposed Rate",
+        quoteSubtitle: "Enter your cargo type, quantity, proposed rate per quintal, and exact origin/destination addresses. We will review your offer and call you to confirm before dispatch.",
+        modeFreightTitle: "Shipper / Cargo Offer",
+        modeFreightSub: "Request insured Grade-1 trucks & propose rate",
+        modePartnerTitle: "Truck Owner / Partner",
+        modePartnerSub: "Join fleet for cargo allocation, exit slip & IDs",
+        agreementBanner: "Ready Grade-1 trucks available today • Cargo insurance terms confirmed per contract • Immediate dispatch upon phone confirmation.",
+        partnerBenefitsHeading: "Contracted Associate Truck Benefits:",
+        partnerBen1: "Continuous cargo allocation along Ethiopia–Djibouti & domestic Ethiopia routes",
+        partnerBen2: "Exit dispatch, side plate & cash receipts handled transparently on commission",
+        partnerBen3: "Cross-border IDs issued promptly for trucks & drivers via Ministry registration",
+        estTruckLabel: "Estimated Trucks Needed (400 Qtl / Truck):",
+        bulkBonusText: "Bulk Volume (2+ Trucks): Eligible for Priority Contract Rate",
+        lblName: "Shipper Name or Company *",
+        lblPhone: "Phone Number (For Confirmation Call) *",
+        lblTruckCount: "Number of Trucks *",
+        lblTruckCapacity: "Truck Type & Capacity *",
+        lblPreferredCorridor: "Preferred Operating Corridor *",
+        lblOrigin: "Origin City / Corridor *",
+        lblOriginAddress: "Origin Specific Address / Warehouse *",
+        lblDestination: "Destination City / Corridor *",
+        lblDestinationAddress: "Destination Specific Address / Delivery Point *",
+        lblCargo: "Cargo Type *",
+        lblRatePerQuintal: "Your Offered Rate per 1 Quintal (ETB) *",
+        lblTotalQuintals: "Total Quintals to Ship *",
+        lblTotalPrice: "Total Offered Freight Amount (ETB) [Auto]",
+        lblNotes: "Additional Details (Loading date, packaging, exit slip, receipt, plate no.)",
+        btnSendTelegram: "Send via Telegram",
+        btnSendWhatsApp: "Send via WhatsApp",
+        btnSendEmail: "Send via Email",
+        btnCopyText: "Copy Summary",
+        copiedMsg: "Cargo offer summary copied to clipboard.",
+        faqTitle: "Frequently Asked Questions (FAQ)",
+        faqSubtitle: "Answers to common questions about our transport, insurance coverage, cargo allocation, and commission services.",
+        faq1Q: "Which routes do you operate on?",
+        faq1A: "We conduct cross-border dry freight along the Ethiopia–Djibouti corridor and domestic Ethiopian routes as well as domestic freight connecting Adama, Addis Ababa, and major regional towns.",
+        faq2Q: "How do cargo allocation and commission work operate?",
+        faq2A: "Our company provides full cargo allocation. For partners working with us under contract, we handle exit dispatch, cash receipts, and related services on commission.",
+        faq3Q: "Does the shipped cargo have insurance coverage?",
+        faq3A: "Insurance availability and coverage depend on the policy and contract agreed for each shipment. Please confirm the coverage before dispatch.",
+        faq4Q: "Where are your offices located?",
+        faq4A: "We are located at Selassie Church 2nd Floor in Adama and also operate in Addis Ababa, Ethiopia.",
+        contactTitle: "Contact Us",
+        contactSubtitle: "Contact us directly for any dry freight, insurance, allocation, or commission inquiry.",
+        lblPhoneCard: "Phone",
+        lblEmailCard: "Email",
+        lblTelegramCard: "Telegram & WhatsApp",
+        lblOfficeCard: "Office",
+        officeAdama: "Adama, Selassie Church 2nd Floor",
+        officeAddis: "Addis Ababa, Ethiopia",
+        footerText: "© 2026 DEME TRANSPORT SERVICE BY ROAD & DRY FREIGHT. All Rights Reserved."
+      },
+      am: {
+        brandShort: "ደሜ ትራንስፖርት",
+        brandTagline: "ደረጃ 1 ድንበር ተሻጋሪ የደረቅ ጭነት",
+        navHome: "መነሻ",
+        navServices: "አገልግሎቶች",
+        navRates: "የመስመር ዋጋ",
+        navFleet: "ተሽከርካሪዎች",
+        navManager: "የማኔጅመንት ሀሳብ",
+        navQuote: "ጭነት ያስገቡ",
+        navFaq: "ጥያቄዎች",
+        navContact: "ያግኙን",
+        heroBadge: "በሚኒስቴር የተመዘገበ • ድንበር ተሻጋሪ እና የሀገር ውስጥ ደረቅ ጭነት",
+        heroTitle: "ደሜ ድንበር ተሻጋሪ ደረጃ 1 የደረቅ ጭነት የግል ትራንስፖርት",
+        heroSubtitle: "ለምናስጭናቸው ጭነቶች በሙሉ ሙሉ የጭነት መድን ሽፋን ስለሚኖር እርሶ በተረጋጋ ሁኔታ እኛ እቃዎን በተባሉት ቦታ በአስተማማኝ ሁኔታ እናደርሳለን። አስተማማኝ ድንበር ተሻጋሪ እና የሀገር ውስጥ የደረቅ ጭነት ሎጂስቲክስ ሲፈልጉ ይደውሉልን።",
+        heroBtnPrimary: "የጭነት ዝርዝር እና የመነሻ ዋጋ ያቅርቡ",
+        heroBtnSecondary: "የመስመር ዋጋ ይመልከቱ",
+        dashGradeLabel: "በሚኒስቴር ኦንላይን የተመዘገበ",
+        dashGradeVal: "ደረጃ 1 የደረቅ ጭነት",
+        dashInsuranceLabel: "የጭነት ጥበቃ",
+        dashInsuranceVal: "ሙሉ የጭነት መድን ሽፋን",
+        dashPassLabel: "ለተዋዋይ መኪናዎች እና ሹፌሮች",
+        dashPassVal: "የድንበር መሻገሪያ መታወቂያ",
+        dashCommissionLabel: "የመውጫ ዲስፓች፣ የጎን ታርጋ እና የገንዘብ ደረሰኝ",
+        dashCommissionVal: "የጭነት መዳረሻ",
+        corridorsTitle: "ዋና ዋና የመጓጓዣ መስመሮች እና ማዕከላት",
+        corridorsSub: "ድንበር ተሻጋሪ የደረቅ ጭነት መስመሮች እና ከአዳማና አዲስ አበባ ወደ መላ ኢትዮጵያ የሚሰጥ የጭነት አገልግሎት።",
+        corridorDjibouti: "የጅቡቲ ኮሪደር",
+        corridorSomalia: "የሶማሊያ ኮሪደር",
+        corridorSudan: "የሱዳን ኮሪደር",
+        hubAdamaAddis: "አዳማ እና አዲስ አበባ",
+        servicesTitle: "ዋና ዋና አገልግሎቶቻችን",
+        servicesSubtitle: "ሙሉ የመድን ዋስትና ያለው ደህንነቱ የተጠበቀ የደረቅ ጭነት እና የጭነት መዳረሻ።",
+        srv1Title: "ድንበር ተሻጋሪ ጭነት",
+        srv1Desc: "በኢትዮጵያ–ጅቡቲ እና በሀገር ውስጥ መስመሮች የገቢ እና ወጪ ደረቅ እቃዎችን በጉምሩክ ህግ መሰረት በጥራት እና በክትትል ማጓጓዝ።",
+        srv2Title: "የሀገር ውስጥ ደረቅ ጭነት",
+        srv2Desc: "ከሁሉም የኢትዮጵያ አቅጣጫዎች ለንግድ፣ ለግብርና፣ ለኮንስትራክሽን እና ለኢንዱስትሪ የሚውሉ እቃዎችን በአስተማማኝ ሁኔታ ማሰራጨት።",
+        srv3Title: "የመኪና ፍሊት እና አጋር ሎጂስቲክስ",
+        srv3Desc: "በጥሩ ሁኔታ የሚንቀሳቀሱ የጭነት መኪኖች እና የአጋር ተሽከርካሪዎች በማቀናጀት በቂ አቅም እና ወቅታዊ አቅርቦት እናረጋግጣለን።",
+        srv4Title: "የደረቅ መኪና ባለቤቶች የማማከር፣ የማሰልጠን እና የኮሚሽን ስራ",
+        srv4Desc: "ድርጅቱ ሙሉ የጭነት መዳረሻ በመስጠት ያሰራል፤ ከእኛ ጋር በውል አብረው ለሚሰሩ አጋሮች የመውጫ ዲስፓች፣ የገንዘብ መቀበያ ደረሰኝ እና ተያያዥ ስራዎችን በኮሚሽን እናከናውናለን።",
+        srv5Title: "የጭነት መድን ማስተባበር",
+        srv5Desc: "የመድን አገልግሎት መኖር፣ የሽፋን መጠንና ገደቦች ለእያንዳንዱ ጭነት በሚመለከተው ፖሊሲና ውል መሠረት ይረጋገጣሉ።",
+        ratesTitle: "የዕለት የመስመር እና የኩንታል ዋጋ ገበታ",
+        ratesSubtitle: "መስመር ይምረጡ ወይም ልክ እንደ ዶላር ምንዛሬ የዛሬውን ዋጋ በDaily Rates በኩል ያዘምኑ።",
+        searchPlaceholder: "መስመር ይፈልጉ (ለምሳሌ ጅቡቲ፣ አዳማ፣ አዲስ አበባ)...",
+        tabAll: "ሁሉም መስመሮች",
+        tabDjibouti: "ጅቡቲ",
+        tabSomalia: "ሶማሊያ",
+        tabSudan: "ሱዳን",
+        tabDomestic: "የሀገር ውስጥ",
+        btnEditDailyRates: "የዛሬ ዋጋ ቀይር",
+        thCorridor: "ኮሪደር",
+        thOrigin: "መነሻ",
+        thDestination: "መድረሻ",
+        thRate: "የዛሬ ዋጋ / ኩንታል (ብር)",
+        thAction: "ምርጫ",
+        btnSelectRoute: "መስመሩን ምረጥ",
+        ratesDisclaimer: "* የዛሬ ዋጋዎች በየቀኑ ሊዘምኑ ይችላሉ፤ ጭነቱ በስልክ ተነጋግረን ከተስማማን ይከናወናል።",
+        fleetTitle: "የመኪና አቅም እና ስምሪት",
+        fleetSubtitle: "ለድንበር ተሻጋሪ እና ለሀገር ውስጥ የደረቅ ጭነት ስራ ዝግጁ የሆኑ መኪኖች እና የተባባሪ ኔትወርክ።",
+        fleet1Title: "ከባድ የደረቅ ጭነት መኪኖች",
+        fleet1Desc: "በገቢ/ወጪ እና በሀገር ውስጥ የደረቅ ጭነት ጉዞዎች ላይ በጥራት እና በደህንነት የሚሰሩ የጭነት ተሽከርካሪዎች።",
+        fleet1Meta: "ሙሉ የጭነት መድን • ለኮሪደር ዝግጁ",
+        fleet2Title: "በውል የሚሰሩ የተባባሪ መኪኖች",
+        fleet2Desc: "ከድርጅቱ ጋር ውል ገብተው የሚሰሩ የደረቅ መኪና ባለቤቶች የጭነት መዳረሻ፣ የመውጫ ዲስፓች፣ የገንዘብ ደረሰኝ እና የድንበር መታወቂያ ያገኛሉ።",
+        fleet2Meta: "ግልጽ የኮሚሽን አሰራር • ዲስፓች እና ደረሰኝ",
+        fleet3Title: "ህጋዊነት እና የጉዞ ቅንጅት",
+        fleet3Desc: "በትራንስፖርት እና ሎጂስቲክስ ሚኒስቴር ኦንላይን የተመዘገበ የብቃት ማረጋገጫ እና ከአዳማና አዲስ አበባ የሚመራ የተደራጀ ስምሪት።",
+        fleet3Meta: "ደረጃ 1 የተመዘገበ • ከመነሻ እስከ መድረሻ",
+        managerTitle: "የአቶ ደመላሽ አደፍርስ መልዕክት",
+        managerSubtitle: "ሙሉ የጭነት መድን ሽፋን፣ አስተማማኝ የጭነት መዳረሻ እና ለደንበኞች የታመነ አጋርነት።",
+        managerPhotoAlt: "ደመላሽ አደፍርስ - ስራ አስኪያጅ",
+        managerQuote: "\"የሚጭኑት እቃ የንግድ ካፒታልዎ፣ የስራዎ ወቅታዊነት እና የስምዎ ዋስትና ነው። በደሜ ድንበር ተሻጋሪ ደረጃ 1 የደረቅ ጭነት ትራንስፖርት ድርጅታችን ሙሉ የጭነት መድን ሽፋን ያለው በመሆኑ እቃዎ ከመነሻ እስከ መድረሻ በተሟላ ጥበቃ እና ኃላፊነት ይጓጓዛል። እንዲሁም ሙሉ የጭነት መዳረሻ በመስጠት እና ከእኛ ጋር በውል አብረው ለሚሰሩ አጋሮች የመውጫ ወረቀት፣ የገንዘብ መቀበያ ደረሰኝ እና ተያያዥ ስራዎችን በግልጽነት እና በታማኝነት በኮሚሽን በመስራት ስራዎ እንዲሳካ አብረን እንሰራለን፤ በተጨማሪም የብቃት ማረጋገጫችን በትራንስፖርት እና ሎጂስቲክስ ሚኒስቴር ኦንላይን የተመዘገበ ስለሆነ ከኛ ጋር ውል አድርገው ለሚሰሩ ባለቤቶች ለመኪናም ሆነ ለሹፌሮቻቸው የድንበር መሻገሪያ መታወቂያ የምንሰጥ በመሆኑ ምንም አይነት መጉላላት እንደማይፈጠር አረጋግጣለሁ።\"",
+        managerRole: "ደመላሽ አደፍርስ — ስራ አስኪያጅ",
+        managerSubrole: "ደሜ ድንበር ተሻጋሪ ደረጃ 1 የደረቅ ጭነት ትራንስፖርት — በአዳማ፣ አዲስ አበባ እና በሁሉም የኢትዮጵያ መዳረሻዎች አገልግሎት እንሰጣለን",
+        quoteTitle: "የጭነት ዝርዝር እና የመነሻ ዋጋ ማቅረቢያ",
+        quoteSubtitle: "አስጫኝ ድርጅቶች ወይም ግለሰቦች የጭነት ዓይነት፣ ብዛት፣ የመነሻ ዋጋ እና መነሻ/መድረሻ አድራሻ አስገብተው ይላኩልን፤ ዋጋውን አይተን በስልክ ደውለን ከተስማማን እንጭናለን።",
+        modeFreightTitle: "አስጫኝ / የጭነት ጥያቄ",
+        modeFreightSub: "ሙሉ መድን ያለው ደረጃ 1 መኪና እና ዋጋ ያቅርቡ",
+        modePartnerTitle: "የመኪና ባለቤት / ተዋዋይ አጋር",
+        modePartnerSub: "ለጭነት መዳረሻ፣ ዲስፓች እና የድንበር መታወቂያ",
+        agreementBanner: "ዛሬ ዝግጁ የሆኑ ደረጃ 1 መኪኖች አሉን • 100% የጭነት መድን ሽፋን • በስልክ ተነጋግረን ከተስማማን ወዲያውኑ እንጭናለን።",
+        partnerBenefitsHeading: "ከእኛ ጋር በውል ለሚሰሩ የመኪና ባለቤቶች ጥቅሞች፦",
+        partnerBen1: "በኢትዮጵያ–ጅቡቲ እና በሀገር ውስጥ መስመሮች ቀጣይነት ያለው የጭነት መዳረሻ",
+        partnerBen2: "የመውጫ ዲስፓች፣ የጎን ታርጋ እና የገንዘብ ደረሰኝ በግልጽ በኮሚሽን ይከናወናል",
+        partnerBen3: "በሚኒስቴር ምዝገባችን መሠረት ለመኪና እና ለሹፌር የድንበር መሻገሪያ መታወቂያ በፍጥነት ይሰጣል",
+        estTruckLabel: "የሚያስፈልጉ መኪኖች ግምት (400 ኩንታል / መኪና)፦",
+        bulkBonusText: "ትልቅ ጭነት (2+ መኪና)፦ ልዩ የኮንትራት ዋጋ ድርድር ይደረጋል",
+        lblName: "የአስጫኝ ስም ወይም ድርጅት *",
+        lblPhone: "ስልክ ቁጥር (ለመደወልና ለመስማማት) *",
+        lblTruckCount: "የመኪና ብዛት *",
+        lblTruckCapacity: "የመኪና ዓይነት እና የመጫን አቅም *",
+        lblPreferredCorridor: "የሚመርጡት የስራ መስመር *",
+        lblOrigin: "መነሻ ከተማ / መስመር *",
+        lblOriginAddress: "የመነሻ ዝርዝር አድራሻ / መጋዘን *",
+        lblDestination: "መድረሻ ከተማ / መስመር *",
+        lblDestinationAddress: "የመነሻ ዝርዝር አድራሻ / ማስረከቢያ ቦታ *",
+        lblCargo: "የጭነቱ ዓይነት *",
+        lblRatePerQuintal: "ያቀረቡት የ 1 ኩንታል መነሻ ዋጋ (ብር) *",
+        lblTotalQuintals: "አጠቃላይ የሚጫነው ኩንታል ብዛት *",
+        lblTotalPrice: "ጠቅላላ የቀረበ ዋጋ (ብር) [በራስ-ሰር]",
+        lblNotes: "ተጨማሪ ማብራሪያ (የሚጫንበት ቀን፣ የመውጫ ወረቀት፣ ደረሰኝ፣ ሰሌዳ ቁጥር)",
+        btnSendTelegram: "በቴሌግራም ይላኩ",
+        btnSendWhatsApp: "በዋትስአፕ ይላኩ",
+        btnSendEmail: "በኢሜይል ይላኩ",
+        btnCopyText: "ማጠቃለያ ቅዳ",
+        copiedMsg: "የጭነት እና የዋጋ ጥያቄ ማጠቃለያ ተቀድቷል።",
+        faqTitle: "ተደጋጋሚ ጥያቄዎች (FAQ)",
+        faqSubtitle: "ስለ ትራንስፖርት፣ የመድን ሽፋን፣ የጭነት መዳረሻ እና የኮሚሽን አገልግሎታችን የሚነሱ ጥያቄዎች መልስ።",
+        faq1Q: "በየትኞቹ መስመሮች ላይ ይሰራሉ?",
+        faq1A: "በኢትዮጵያ–ጅቡቲ መስመር እና አዳማን፣ አዲስ አበባን እና ሌሎች የኢትዮጵያ ከተሞችን በሚያገናኙ የሀገር ውስጥ መስመሮች የደረቅ ጭነት ትራንስፖርት እናከናውናለን።",
+        faq2Q: "የጭነት መዳረሻ እና የኮሚሽን ስራ እንዴት ይሰራል?",
+        faq2A: "ድርጅታችን ሙሉ የጭነት መዳረሻ ይሰጣል። ከእኛ ጋር በውል አብረው የሚሰሩ አጋሮች ካሉ የመውጫ ዲስፓች፣ የገንዘብ መቀበያ ደረሰኝ እና ተያያዥ ስራዎችን በኮሚሽን እናከናውናለን።",
+        faq3Q: "የሚጫነው እቃ የመድን ሽፋን አለው?",
+        faq3A: "የመድን ሽፋን መኖርና መጠን በእያንዳንዱ ጭነት የሚስማማው ፖሊሲና ውል ይወሰናል። ከመጫን በፊት ማረጋገጥ ያስፈልጋል።",
+        faq4Q: "ቢሮዎቻችሁ የት ይገኛሉ?",
+        faq4A: "በአዳማ ስላሴ ቤተክርስቲያን 2ኛ ፎቅ እንዲሁም በአዲስ አበባ ኢትዮጵያ እንገኛለን።",
+        contactTitle: "ያግኙን",
+        contactSubtitle: "ለማንኛውም የደረቅ ጭነት፣ የመድን፣ የመዳረሻ ወይም የኮሚሽን ጥያቄ በቀጥታ ያግኙን።",
+        lblPhoneCard: "ስልክ",
+        lblEmailCard: "ኢሜይል",
+        lblTelegramCard: "ቴሌግራም እና ዋትስአፕ",
+        lblOfficeCard: "ቢሮ",
+        officeAdama: "አዳማ፣ ስላሴ ቤተክርስቲያን 2ኛ ፎቅ",
+        officeAddis: "አዲስ አበባ፣ ኢትዮጵያ",
+        footerText: "© 2026 ደሜ የደረቅ ጭነት ትራንስፖርት አገልግሎት። መብቱ በህግ የተጠበቀ ነው።"
+      },
+      om: {
+        brandShort: "DAMEE GEJJIBAA",
+        brandTagline: "Fe'aa Gogaa Daangaa Cee'uu Sad. 1ffaa",
+        navHome: "Mana",
+        navServices: "Tajaajila",
+        navRates: "Gatii Sararaa",
+        navFleet: "Konkolaataa",
+        navManager: "Yaada Hogganaa",
+        navQuote: "Fe'umsa Galchi",
+        navFaq: "Gaaffilee",
+        navContact: "Nu Quunnamaa",
+        heroBadge: "Ministeerarratti Galmaa'e • Fe'aa Gogaa Daangaa Cee'uu fi Keessaa",
+        heroTitle: "Tajaajila Gejjibaa Fe'aa Gogaa Daangaa Cee'uu Sadarkaa 1ffaa Damee",
+        heroSubtitle: "Fe'umsa fe'isnu hundarratti inshuraansii fe'umsaa guutuu waan qabnuuf, nuyi meeshaa keessan bakka jedhametti nagaa fi tasgabbiin ni geessina.",
+        heroBtnPrimary: "Fe'umsaa fi Gatii Ka'umsaa Ergi",
+        heroBtnSecondary: "Gatii Sararaa Ilaali",
+        dashGradeLabel: "Ministeerarratti Toora Intarneetii",
+        dashGradeVal: "Sadarkaa 1ffaa Fe'aa Gogaa",
+        dashInsuranceLabel: "Eegumsa Fe'umsaa",
+        dashInsuranceVal: "Inshuraansii Fe'umsaa Guutuu",
+        dashPassLabel: "Konkolaataa fi Konkolaachisoota Waliigaltee",
+        dashPassVal: "Waraqaa Eenymmaa Daangaa",
+        dashCommissionLabel: "Waraqaa bahumsaa, taapplaa cinaa fi nagahee maallaqaa",
+        dashCommissionVal: "Ramaddii Fe'umsaa",
+        corridorsTitle: "Kooriidariiwwan Hojii fi Buufataalee Tajaajilaa",
+        corridorsSub: "Kooriidarii gejjiba fe'aa gogaa daangaa cee'uu fi geejjiba keessaa Adaamaa fi Finfinnee irraa gara Itoophiyaa hundatti.",
+        corridorDjibouti: "Kooriidarii Jibuutii",
+        corridorSomalia: "Kooriidarii Somaaliyaa",
+        corridorSudan: "Kooriidarii Sudaan",
+        hubAdamaAddis: "Adaamaa fi Finfinnee",
+        servicesTitle: "Tajaajilawwan Keenya Gurguddoo",
+        servicesSubtitle: "Inshuraansii guutuu qabuun gejjiba fe'aa gogaa nageenya qabu fi ramaddii fe'umsaa.",
+        srv1Title: "Gejjiba Daangaa Cee'uu",
+        srv1Desc: "Karaa Itoophiyaa–Jibuutii fi daandiiwwan biyya keessaa fe'aa gogaa geejjibsiisna.",
+        srv2Title: "Gejjiba Fe'aa Keessaa",
+        srv2Desc: "Galloo Itoophiyaa arfan irraa gara biyya keessaatti oomisha daldalaa, qonnaa, ijaarsaa fi industirii raabsuu.",
+        srv3Title: "Loojistiksii Konkolaataa fi Hiriyeeyyii",
+        srv3Desc: "Konkolaattota fe'umsaa haala gaariin socho'an fi konkolaattota hiriyeeyyii qindeessuun dandeettii gahaa fi dhiyeessa yeroo isaa mirkaneessuu.",
+        srv4Title: "Gorsa, Leenjii fi Hojii Komishinii",
+        srv4Desc: "Dhaabbanni keenya ramaddii fe'umsaa guutuu kennuun ni hojjechiisa; hiriyeeyyii waliigalteen nu waliin hojjetaniif waraqaa bahumsaa, nagahee fuudhinsa maallaqaa fi hojiiwwan walfakkaatan komishiniin ni hojjenna.",
+        srv5Title: "Qindoomina Inshuraansii Fe'umsaa",
+        srv5Desc: "Haalli inshuraansii, daangaan haguuggii fi wantoonni irraa hafan waliigaltee fi imaammata fe'umsaa irratti hundaa'uun mirkanaa'a.",
+        ratesTitle: "Gabatee Gatii Kuntaalaa Guyyaa",
+        ratesSubtitle: "Sarara filadhaa ykn akka jijjiirraa maallaqaatti gatii guyyaa Daily Rates keessatti haaromsaa.",
+        searchPlaceholder: "Sarara barbaadi (fkn. Jibuutii, Adaamaa, Finfinnee)...",
+        tabAll: "Hunda",
+        tabDjibouti: "Jibuutii",
+        tabSomalia: "Somaaliyaa",
+        tabSudan: "Sudaan",
+        tabDomestic: "Keessaa",
+        btnEditDailyRates: "Gatii Guyyaa Jijjiiri",
+        thCorridor: "Kooriidarii",
+        thOrigin: "Bakka Ka'umsaa",
+        thDestination: "Bakka Geessumsaa",
+        thRate: "Gatii Guyyaa / Kuntaala (ETB)",
+        thAction: "Filannoo",
+        btnSelectRoute: "Sarara Filadhu",
+        ratesDisclaimer: "* Gatiiwwan guyyaa yeroo barbaadametti ni haaromfamu; fe'umsi bilbilaan erga walii gallee booda raawwatama.",
+        fleetTitle: "Dandeettii Konkolaataa fi Qindoomina Hojii",
+        fleetSubtitle: "Konkolaattota fe'umsaa gogaa fi neetworkii michuu kooriidarii fi geejjiba keessaaf qophaa'an.",
+        fleet1Title: "Konkolaattota Fe'aa Gogaa Gurguddoo",
+        fleet1Desc: "Fe'aa alaa galuu/gara alaa bahuu fi geejjiba keessaaf qulqullinaa fi nageenyaan kan hojjetan.",
+        fleet1Meta: "Inshuraansii Guutuu • Kooriidariif Qophii",
+        fleet2Title: "Konkolaattota Hiriyeeyyii Waliigaltee",
+        fleet2Desc: "Abbootiin konkolaataa waliigalteen hojjetan ramaddii fe'umsaa, waraqaa bahumsaa, nagahee maallaqaa fi waraqaa eenyummaa daangaa ni argatu.",
+        fleet2Meta: "Komishinii Ifa Ta'e • Dispaachii fi Nagahee",
+        fleet3Title: "Seera Eegumsa fi Qindoomina Imalaa",
+        fleet3Desc: "Ministeera Geejjibaa fi Loojistiksiirratti toora intarneetii kan galmaa'e fi Adaamaa fi Finfinnee irraa kan qindaa'u.",
+        fleet3Meta: "Sadarkaa 1ffaa Galmaa'e • Jalqabaa Hanga Xumuraa",
+        managerTitle: "Ergaa Obbo Dammalaash Adafirs",
+        managerSubtitle: "Inshuraansii fe'umsaa guutuu, ramaddii fe'umsaa amanamaa fi tumsa hojii maamiltootaan amaname.",
+        managerPhotoAlt: "Dammalaash Adafirs - Hogganaa",
+        managerQuote: "\"Meeshaan isin fe'isiiftan kaappitaala daldalaa keessanii, yeroo hojii keessanii fi wabii maqaa gaarii keessaniiti. Dhaabbata keenya Gejjibaa Fe'aa Gogaa Daangaa Cee'uu Sadarkaa 1ffaa Damee keessatti inshuraansii fe'umsaa guutuu waan qabnuuf, meeshaan keessan jalqabaa hanga xumuraatti eegumsa guutuu fi itti gaafatamummaan geeffama. Akkasumas ramaddii fe'umsaa guutuu kennuunii fi hiriyeeyyii waliigalteen nu waliin hojjetaniif waraqaa bahumsaa, nagahee fuudhinsa maallaqaa fi hojiiwwan walfakkaatan iftoominaa fi amanamummaan komishiniin hojjechuun hojiin keessan akka milkaa'u waloon ni hojjenna; kana malees ragaa gahumsa keenyaa Ministeera Geejjibaa fi Loojistiksii irratti toora intarneetii irratti waan galmaa'eef, abbootii qabeenyaa waliigaltee nu waliin uumaniif konkolaataafis ta'e konkolaachisoota isaaniif waraqaa eenyummaa daangaa cee'uu waan kenninuuf, rakkoon ykn dhiibbaan kamiyyuu akka hin uumamne durseen ibsa.\"",
+        managerRole: "Dammalaash Adafirs — Hogganaa Olaanaa",
+        managerSubrole: "Gejjiba Fe'aa Gogaa Daangaa Cee'uu Sadarkaa 1ffaa Damee — Adaamaa, Finfinnee fi Bakka Hundatti Tajaajila Kennina",
+        quoteTitle: "Gosa Fe'umsaa fi Gatii Ka'umsaa Ergi",
+        quoteSubtitle: "Dhaabbileen ykn namoonni dhuunfaa fe'umsa qabdan gosa fe'umsaa, baay'ina, gatii kuntaalaa fi teessoo ka'umsaa/geessumsaa nuuf ergaa; gatii ilaalleen bilbilaan walii gallee ni feena.",
+        modeFreightTitle: "Fe'isaa / Gaaffii Fe'umsaa",
+        modeFreightSub: "Konkolaataa Sad. 1ffaa inshuraansii qabu gaafadhu",
+        modePartnerTitle: "Abbaa Konkolaataa / Hiriyaa",
+        modePartnerSub: "Ramaddii fe'umsaa, waraqaa bahumsaa fi ID daangaa",
+        agreementBanner: "Konkolaattotni Sadarkaa 1ffaa qophii ta'an har'a jiru • Inshuraansii fe'umsaa guutuu • Bilbilaan erga walii gallee booda ni feena.",
+        partnerBenefitsHeading: "Faayidaa Abbootii Konkolaataa Waliigaltee:",
+        partnerBen1: "Kooriidarii Jibuutii, Somaaliyaa, Sudaan fi keessaa irratti ramaddii fe'umsaa itti fufiinsa qabu",
+        partnerBen2: "Waraqaan bahumsaa, taapplaan cinaa fi nagaheen maallaqaa iftoominaan komishiniin ni hojjetama",
+        partnerBen3: "Galmee Ministeeraatiin konkolaataa fi konkolaachisaaf waraqaan eenyummaa daangaa ni kennama",
+        estTruckLabel: "Tilmaama Konkolaataa Barbaachisu (Kuntaala 400 / Konkolaataa):",
+        bulkBonusText: "Fe'umsa Guddaa (Konkolaataa 2+): Gatii Waliigaltee Addaa Ni Mari'atama",
+        lblName: "Maqaa Fe'isaa ykn Dhaabbataa *",
+        lblPhone: "Lakkoofsa Bilbilaa (Waliigaltee Mirkaneeffachuuf) *",
+        lblTruckCount: "Baay'ina Konkolaataa *",
+        lblTruckCapacity: "Gosa Konkolaataa fi Dandeettii *",
+        lblPreferredCorridor: "Kooriidarii Hojii Filatamu *",
+        lblOrigin: "Magaalaa Ka'umsaa / Kooriidarii *",
+        lblOriginAddress: "Teessoo Ka'umsaa Sirrii / Kuusaa *",
+        lblDestination: "Magaalaa Geessumsaa / Kooriidarii *",
+        lblDestinationAddress: "Teessoo Geessumsaa Sirrii / Bakka Kenniinsaa *",
+        lblCargo: "Gosa Fe'umsaa *",
+        lblRatePerQuintal: "Gatii Ka'umsaa Kuntaala 1f Dhiyeessitan (ETB) *",
+        lblTotalQuintals: "Baay'ina Kuntaala Fe'amu *",
+        lblTotalPrice: "Gatii Waliigalaa Dhiyaate (ETB) [Ofumaan]",
+        lblNotes: "Ibsa Dabalataa (Guyyaa fe'umsaa, waraqaa bahumsaa, nagahee, lakkoofsa gabatee)",
+        btnSendTelegram: "Telegraamaan Ergi",
+        btnSendWhatsApp: "Waatsaappiin Ergi",
+        btnSendEmail: "Imeeliin Ergi",
+        btnCopyText: "Cuunfaa Garagalchi",
+        copiedMsg: "Cuunfaan fe'umsaa fi gatii garagalffameera.",
+        faqTitle: "Gaaffilee Yeroo Baay'ee Gaafataman (FAQ)",
+        faqSubtitle: "Deebii gaaffilee gejjiba, inshuraansii, ramaddii fe'umsaa fi tajaajila komishinii keenya irratti ka'aniif.",
+        faq1Q: "Sararoota kamiin hojjettu?",
+        faq1A: "Sarara kooriidarii Jibuutii, Somaaliyaa fi Sudaan–Itoophiyaa irratti gejjiba fe'aa gogaa daangaa cee'uu akkasumas Adaamaa, Finfinnee fi magaalota naannoo gurguddoo wal qunnamsiisuun gejjiba keessaa ni hojjenna.",
+        faq2Q: "Ramaddii fe'umsaa fi hojiin komishinii akkamitti hojjeta?",
+        faq2A: "Dhaabbanni keenya ramaddii fe'umsaa guutuu ni kenna. Hiriyeeyyii waliigalteen nu waliin hojjetaniif waraqaa bahumsaa, nagahee fuudhinsa maallaqaa fi hojiiwwan walfakkaatan komishiniin ni hojjenna.",
+        faq3Q: "Meeshaan fe'amu inshuraansii qabaa?",
+        faq3A: "Haguuggiin inshuraansii imaammata fi waliigaltee fe'umsaa irratti hundaa'a. Fe'uu dura mirkaneessaa.",
+        faq4Q: "Waajjirootni keessan eessatti argamu?",
+        faq4A: "Adaamaa Mana Kiristaanaa Sillaasee Darbaa 2ffaa irratti akkasumas Finfinnee Itoophiyaa keessatti ni argamna.",
+        contactTitle: "Nu Quunnamaa",
+        contactSubtitle: "Gaaffii gejjibaa fe'aa gogaa, inshuraansii, ramaddii ykn komishinii kamiifuu kallattiin nu quunnamaa.",
+        lblPhoneCard: "Bilbila",
+        lblEmailCard: "Imeelii",
+        lblTelegramCard: "Telegraamii fi Waatsaappii",
+        lblOfficeCard: "Waajjira",
+        officeAdama: "Adaamaa, Mana Kiristaanaa Sillaasee Darbaa 2ffaa",
+        officeAddis: "Finfinnee, Itoophiyaa",
+        footerText: "© 2026 TAJAAJILA GEJJIBAA DAMEE. Mirgi Qabeenyaa Seeraan Eegamaadha."
+      }
+    };
+
+    function filterCorridor(corridor, btn) {
+      activeCorridorFilter = corridor;
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderRouteTable();
+    }
+
+    function renderRouteTable() {
+      const tbody = document.getElementById('routeRatesBody');
+      if (!tbody) return;
+
+      const query = (document.getElementById('routeSearchInput').value || '').toLowerCase().trim();
+      const dict = translations[currentLang] || translations.en;
+      const currency = currentLang === 'am' ? 'ብር' : 'ETB';
+
+      const filtered = dailyRates.filter(item => {
+        const matchesTab = activeCorridorFilter === 'all' || item.corridor === activeCorridorFilter;
+        const text = `${item.origin} ${item.destination} ${item.label[currentLang] || item.label.en}`.toLowerCase();
+        return matchesTab && (!query || text.includes(query));
+      });
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><span class="corridor-badge">${item.label[currentLang] || item.label.en}</span></td>
+          <td>${item.origin}</td>
+          <td>${item.destination}</td>
+          <td class="rate-amount">${Number(item.rate).toLocaleString('en-US')} ${currency}</td>
+          <td>
+            <button type="button" class="apply-route-btn" onclick="selectRouteForQuote('${item.origin.replace(/'/g, "\'")}', '${item.destination.replace(/'/g, "\'")}', ${item.rate})">
+              ${dict.btnSelectRoute}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function selectRouteForQuote(origin, destination, rate) {
+      switchInquiryMode('freight');
+
+      document.getElementById('origin').value = origin;
+      document.getElementById('destination').value = destination;
+      document.getElementById('ratePerQuintal').value = rate;
+
+      const qtyInput = document.getElementById('totalQuintals');
+      if (!qtyInput.value) qtyInput.value = 400;
+
+      calculateTotal();
+
+      const quoteSection = document.getElementById('quote');
+      if (quoteSection) quoteSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openRateModal() {
+      renderRateEditor();
+      const modal = document.getElementById("rateModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeRateModal() {
+      const modal = document.getElementById("rateModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function openQuickReplyModal() {
+      document.getElementById('qrName').value = document.getElementById('clientName').value.trim();
+      document.getElementById('qrOrigin').value = document.getElementById('origin').value.trim();
+      document.getElementById('qrDest').value = document.getElementById('destination').value.trim();
+      document.getElementById('qrCargo').value = document.getElementById('cargoType').value.trim();
+      document.getElementById('qrQty').value = document.getElementById('totalQuintals').value.trim();
+      document.getElementById('qrRate').value = document.getElementById('ratePerQuintal').value.trim();
+      updateQuickReplyTemplates();
+
+      const modal = document.getElementById("quickReplyModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeQuickReplyModal() {
+      const modal = document.getElementById("quickReplyModal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function updateQuickReplyTemplates() {
+      const name = document.getElementById('qrName').value.trim() || "[የደንበኛ ስም]";
+      const origin = document.getElementById('qrOrigin').value.trim() || "[መነሻ]";
+      const dest = document.getElementById('qrDest').value.trim() || "[መድረሻ]";
+      const cargo = document.getElementById('qrCargo').value.trim() || "[ጭነት ዓይነት]";
+      const qty = document.getElementById('qrQty').value.trim() || "[ኩንታል ብዛት]";
+      const rate = document.getElementById('qrRate').value.trim() || "[ዋጋ]";
+
+      document.getElementById('qrText1').value =
+`ሰላም ${name}፣
+ከ ${origin} ወደ ${dest} ለ ${qty} ኩንታል የ ${cargo} ጭነት በኩንታል ${rate} ብር ያቀረቡትን ጥያቄ ተቀብለናል።
+ድርጅታችን ደሜ ድንበር ተሻጋሪ ደረጃ 1 የደረቅ ጭነት ትራንስፖርት ሙሉ የጭነት መድን ሽፋን ያለው ዝግጁ መኪና ስላለን አሁኑኑ መመደብ እንችላለን። መኪናው የሚገባበትን ሰዓት እና የመጫኛ ቦታውን ለማረጋገጥ አሁን እንድንደውልልዎ ይፈቅዳሉ?
+📞 +251 967 555 558 / +251 967 555 552`;
+
+      document.getElementById('qrText2').value =
+`ሰላም ${name}፣
+ስለ ${cargo} ጭነት ጥያቄዎ እናመሰግናለን። በአሁኑ ወቅት በ ${origin} — ${dest} መስመር ላይ የነዳጅና የጉዞ ወጪን እንዲሁም ሙሉ የጭነት መድን ሽፋናችንን ታሳቢ በማድረግ በኩንታል ${rate} ብር ብንሰራው ዛሬውኑ ደረጃ 1 መኪና አቅርበን በሰዓቱ እናደርስልዎታለን።
+በዚህ ዋጋ እንድንጀምር በስልክ ተነጋግረን እንጨርስ?`;
+
+      document.getElementById('qrText3').value =
+`ሰላም ${name}፣
+ለ ${qty} ኩንታል ጭነትዎ ዝግጁ የሆኑ ተከታታይ ደረጃ 1 መኪኖች አሉን። ጭነቱ በብዛት ስለሆነ ልዩ የኮንትራት ዋጋ እና ቀጣይነት ያለው የመኪና አቅርቦት ከሙሉ የመድን ዋስትና ጋር እናመቻችልዎታለን። የመጫኛ መርሃ-ግብሩን ለመወሰን በ +251 967 555 558 ይደውሉልን ወይም የስልክ ሰዓትዎን ያሳውቁን።`;
+
+      document.getElementById('qrText4').value =
+`ሰላም ${name}፣
+ከ ደሜ ድንበር ተሻጋሪ ደረጃ 1 የደረቅ ጭነት ትራንስፖርት ጋር በውል ለመስራት ፍላጎት ስላሳዩ እናመሰግናለን።
+ከእኛ ጋር ሲሰሩ፦
+• ቀጣይነት ያለው የጭነት መዳረሻ እናገኛለን፣
+• የመውጫ ዲስፓች እና የገንዘብ ደረሰኝ በግልጽ በኮሚሽን እናከናውናለን፣
+• በሚኒስቴር ምዝገባችን መሠረት ለመኪናዎ እና ለሹፌርዎ የድንበር መሻገሪያ መታወቂያ (ID) በፍጥነት እናወጣለን።
+የመኪናዎን ሊብሬ እና የሹፌር መረጃ ይዘው አዳማ (ስላሴ ቤተክርስቲያን 2ኛ ፎቅ) ወይም አዲስ አበባ ቢሯችን መምጣት የሚችሉበትን ቀን ያሳውቁን።`;
+    }
+
+    function copyQrText(textareaId, statusId) {
+      const el = document.getElementById(textareaId);
+      const statusEl = document.getElementById(statusId);
+      if (!el) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.value).then(() => {
+          if (statusEl) statusEl.textContent = "ተቀድቷል ✓";
+        }).catch(() => {});
+      }
+    }
+
+    function sendQrText(textareaId, platform) {
+      const el = document.getElementById(textareaId);
+      if (!el) return;
+      const encoded = encodeURIComponent(el.value);
+      if (platform === 'whatsapp') {
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener');
+      } else if (platform === 'telegram') {
+        window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`, '_blank', 'noopener');
+      }
+    }
+
+    function renderRateEditor() {
+      const container = document.getElementById("rateEditorList");
+      if (!container) return;
+
+      container.innerHTML = dailyRates.map((item, idx) => `
+        <div class="rate-editor-row">
+          <div>
+            <strong>${item.origin} → ${item.destination}</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">${item.label.am || item.label.en}</div>
+          </div>
+          <div>
+            <input type="number" id="editRate_${idx}" value="${item.rate}" min="0" step="any">
+          </div>
+          <button type="button" class="btn-del-route" onclick="deleteRouteRate(${idx})" title="Remove route">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function addNewRouteRate() {
+      const corridor = document.getElementById("newRouteCorridor").value;
+      const origin = document.getElementById("newRouteOrigin").value.trim();
+      const destination = document.getElementById("newRouteDest").value.trim();
+      const rate = parseFloat(document.getElementById("newRouteRate").value);
+
+      if (!origin || !destination || isNaN(rate) || rate <= 0) return;
+
+      const corridorLabels = {
+        djibouti: { en: "Djibouti", am: "ጅቡቲ", om: "Jibuutii" },
+        domestic: { en: "Domestic", am: "የሀገር ውስጥ", om: "Keessaa" }
+      };
+
+      dailyRates.push({
+        id: "r_" + Date.now(),
+        corridor,
+        label: corridorLabels[corridor] || corridorLabels.domestic,
+        origin,
+        destination,
+        rate
+      });
+
+      document.getElementById("newRouteOrigin").value = "";
+      document.getElementById("newRouteDest").value = "";
+      document.getElementById("newRouteRate").value = "";
+      renderRateEditor();
+    }
+
+    function deleteRouteRate(idx) {
+      dailyRates.splice(idx, 1);
+      renderRateEditor();
+    }
+
+    function saveDailyRates() {
+      dailyRates = dailyRates.map((item, idx) => {
+        const input = document.getElementById(`editRate_${idx}`);
+        const val = input ? parseFloat(input.value) : item.rate;
+        return { ...item, rate: !isNaN(val) && val >= 0 ? val : item.rate };
+      });
+
+      try {
+        localStorage.setItem(RATE_STORAGE_KEY, JSON.stringify(dailyRates));
+      } catch (e) {}
+
+      renderRouteTable();
+      closeRateModal();
+    }
+
+    function resetDefaultRates() {
+      dailyRates = DEFAULT_ROUTE_RATES.map(r => ({ ...r, label: { ...r.label } }));
+      try {
+        localStorage.removeItem(RATE_STORAGE_KEY);
+      } catch (e) {}
+      renderRateEditor();
+      renderRouteTable();
+    }
+
+    function exportRatesJSON() {
+      const currentEdited = dailyRates.map((item, idx) => {
+        const input = document.getElementById(`editRate_${idx}`);
+        const val = input ? parseFloat(input.value) : item.rate;
+        return { ...item, rate: !isNaN(val) && val >= 0 ? val : item.rate };
+      });
+
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        company: "DEME Cross Border Grade-1 Dry Freight Private Transport",
+        rates: currentEdited
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const todayStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `deme-route-rates-${todayStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImportRatesJSON() {
+      const fileInput = document.getElementById("importRatesFile");
+      if (fileInput) {
+        fileInput.value = "";
+        fileInput.click();
+      }
+    }
+
+    function handleImportRatesJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedList = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.rates) ? parsed.rates : null);
+          if (!importedList || importedList.length === 0) return;
+
+          dailyRates = importedList
+            .filter(item => item && item.origin && item.destination && !isNaN(parseFloat(item.rate)))
+            .map((item, idx) => ({
+              id: item.id || ("imp_" + idx + "_" + Date.now()),
+              corridor: item.corridor || "domestic",
+              label: item.label && typeof item.label === "object"
+                ? {
+                    en: item.label.en || "Domestic",
+                    am: item.label.am || "የሀገር ውስጥ",
+                    om: item.label.om || "Keessaa"
+                  }
+                : { en: "Domestic", am: "የሀገር ውስጥ", om: "Keessaa" },
+              origin: String(item.origin).trim(),
+              destination: String(item.destination).trim(),
+              rate: parseFloat(item.rate)
+            }));
+
+          try {
+            localStorage.setItem(RATE_STORAGE_KEY, JSON.stringify(dailyRates));
+          } catch (err) {}
+
+          renderRateEditor();
+          renderRouteTable();
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mainNav').classList.toggle('mobile-open');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mainNav').classList.remove('mobile-open');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    function switchInquiryMode(mode) {
+      document.getElementById('serviceType').value = mode;
+      const tabFreight = document.getElementById('tabBtnFreight');
+      const tabPartner = document.getElementById('tabBtnPartner');
+
+      if (mode === 'partner') {
+        tabPartner.classList.add('active');
+        tabFreight.classList.remove('active');
+      } else {
+        tabFreight.classList.add('active');
+        tabPartner.classList.remove('active');
+      }
+
+      toggleFormFields();
+    }
+
+    function calculateTotal() {
+      const rate = parseFloat(document.getElementById('ratePerQuintal').value) || 0;
+      const qty = parseFloat(document.getElementById('totalQuintals').value) || 0;
+      const total = rate * qty;
+      const formatted = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const currency = currentLang === 'am' ? 'ብር' : 'ETB';
+      document.getElementById('totalPrice').value = `${formatted} ${currency}`;
+
+      const trucksNeeded = qty > 0 ? Math.ceil(qty / 400) : 1;
+      const estEl = document.getElementById('estimatedTruckCount');
+      const bulkEl = document.getElementById('bulkBonusTag');
+
+      if (estEl) {
+        if (currentLang === 'am') {
+          estEl.textContent = `${trucksNeeded} መኪና (${qty || 0} ኩንታል)`;
+        } else if (currentLang === 'om') {
+          estEl.textContent = `Konkolaataa ${trucksNeeded} (Kuntaala ${qty || 0})`;
+        } else {
+          estEl.textContent = `${trucksNeeded} Truck${trucksNeeded > 1 ? 's' : ''} (${qty || 0} Qtl)`;
+        }
+      }
+
+      if (bulkEl) {
+        if (trucksNeeded >= 2) {
+          bulkEl.classList.add('show');
+        } else {
+          bulkEl.classList.remove('show');
+        }
+      }
+    }
+
+    function toggleFormFields() {
+      const type = document.getElementById('serviceType').value;
+      const freightFields = document.querySelectorAll('.freight-field');
+      const partnerFields = document.querySelectorAll('.partner-field');
+      const partnerBox = document.getElementById('partnerBenefitsBox');
+
+      if (type === 'partner') {
+        freightFields.forEach(el => {
+          el.classList.add('hidden-field');
+          el.querySelectorAll('input, textarea').forEach(inp => inp.required = false);
+        });
+        partnerFields.forEach(el => {
+          el.classList.remove('hidden-field');
+          el.querySelectorAll('input').forEach(inp => inp.required = true);
+        });
+        if (partnerBox) partnerBox.classList.remove('hidden-field');
+      } else {
+        partnerFields.forEach(el => {
+          el.classList.add('hidden-field');
+          el.querySelectorAll('input').forEach(inp => inp.required = false);
+        });
+        if (partnerBox) partnerBox.classList.add('hidden-field');
+        freightFields.forEach(el => {
+          el.classList.remove('hidden-field');
+          el.querySelectorAll('input').forEach(inp => {
+            if (inp.id !== 'totalPrice') inp.required = true;
+          });
+        });
+      }
+    }
+
+    function setLanguage(lang, btnElement) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      document.documentElement.lang = lang;
+
+      const dict = translations[lang] || translations.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (dict[key]) el.alt = dict[key];
+      });
+
+      const searchInput = document.getElementById('routeSearchInput');
+      if (searchInput && dict.searchPlaceholder) {
+        searchInput.placeholder = dict.searchPlaceholder;
+      }
+
+      renderRouteTable();
+      calculateTotal();
+    }
+
+    function buildInquiryMessage() {
+      const type = document.getElementById('serviceType').value;
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      if (type === 'partner') {
+        const trucks = document.getElementById('truckCount').value.trim();
+        const capacity = document.getElementById('truckCapacity').value;
+        const corridor = document.getElementById('preferredCorridor').value;
+        return {
+          subject: `Partner Fleet Registration - ${name} (${trucks} Trucks)`,
+          text: `🤝 የተባባሪነት / የመኪና ባለቤት ውል ጥያቄ - DEME Transport\n` +
+                `👤 ባለቤት / ድርጅት (Owner/Company): ${name}\n` +
+                `📞 ስልክ ቁጥር (Phone): ${phone}\n` +
+                `🚛 የመኪና ብዛት (Trucks): ${trucks}\n` +
+                `⚖️ የመኪና ዓይነትና አቅም (Capacity): ${capacity}\n` +
+                `🛣️ ተመራጭ መስመር (Corridor): ${corridor}\n` +
+                `📝 ተጨማሪ መረጃ (Notes): ${notes || 'የለም'}\n` +
+                `✅ ፍላጎት: የጭነት መዳረሻ፣ የመውጫ ዲስፓች፣ ደረሰኝ እና የድንበር መታወቂያ`
+        };
+      }
+
+      const origin = document.getElementById('origin').value.trim();
+      const originAddress = document.getElementById('originAddress').value.trim();
+      const destination = document.getElementById('destination').value.trim();
+      const destinationAddress = document.getElementById('destinationAddress').value.trim();
+      const cargo = document.getElementById('cargoType').value.trim();
+      const rate = document.getElementById('ratePerQuintal').value.trim();
+      const qty = document.getElementById('totalQuintals').value.trim();
+      const total = document.getElementById('totalPrice').value.trim();
+      const estTrucks = Math.max(1, Math.ceil((parseFloat(qty) || 0) / 400));
+
+      return {
+        subject: `Cargo Offer: ${cargo} (${qty} Qtl / ~${estTrucks} Trucks @ ${rate} ETB) | ${origin} -> ${destination}`,
+        text: `🚚 የጭነት እና የመነሻ ዋጋ ጥያቄ (Cargo Offer) - DEME Transport\n` +
+              `👤 አስጫኝ / ድርጅት (Shipper): ${name}\n` +
+              `📞 ስልክ ቁጥር (Phone): ${phone}\n` +
+              `📦 የጭነት ዓይነት (Cargo): ${cargo}\n` +
+              `⚖️ የኩንታል ብዛት (Quintals): ${qty} (~${estTrucks} መኪና)\n` +
+              `💵 የቀረበ የ 1 ኩንታል ዋጋ (Offered Rate/Qtl): ${rate} ETB\n` +
+              `💰 ጠቅላላ የቀረበ ዋጋ (Total Offered): ${total}\n` +
+              `📍 መነሻ ከተማ እና አድራሻ (Origin): ${origin} — ${originAddress}\n` +
+              `🏁 መድረሻ ከተማ እና አድራሻ (Destination): ${destination} — ${destinationAddress}\n` +
+              `📝 ተጨማሪ ማብራሪያ (Notes): ${notes || 'የለም'}\n` +
+              `✅ ሁኔታ: ዋጋው ታይቶ በስልክ ከተስማማን ለመጫን`
+      };
+    }
+
+    async function submitQuote(platform) {
+      const form = document.getElementById('quoteForm');
+      if (!form.reportValidity()) return;
+
+      const { subject, text } = buildInquiryMessage();
+      const encoded = encodeURIComponent(text);
+      // Open a tab synchronously so browser popup protection does not block the hand-off.
+      const outboundTab = (platform === 'whatsapp' || platform === 'telegram') ? window.open('about:blank', '_blank') : null;
+      const payload = {
+        inquiry_type: document.getElementById('serviceType').value === 'partner' ? 'partner' : 'freight',
+        client_name: document.getElementById('clientName').value.trim(),
+        client_phone: document.getElementById('clientPhone').value.trim(),
+        origin: document.getElementById('origin')?.value.trim() || null,
+        origin_address: document.getElementById('originAddress')?.value.trim() || null,
+        destination: document.getElementById('destination')?.value.trim() || null,
+        destination_address: document.getElementById('destinationAddress')?.value.trim() || null,
+        cargo_type: document.getElementById('cargoType')?.value.trim() || null,
+        quantity_quintals: Number(document.getElementById('totalQuintals')?.value || 0) || null,
+        offered_rate_etb: Number(document.getElementById('ratePerQuintal')?.value || 0) || null,
+        total_offered_etb: Number(document.getElementById('totalPrice')?.value || 0) || null,
+        truck_count: Number(document.getElementById('truckCount')?.value || 0) || null,
+        truck_capacity: document.getElementById('truckCapacity')?.value || null,
+        preferred_corridor: document.getElementById('preferredCorridor')?.value || null,
+        notes: document.getElementById('notes')?.value.trim() || null,
+        status: 'new'
+      };
+
+      let saved = false;
+      try {
+        if (window.DEME_DB?.isConfigured()) {
+          await window.DEME_DB.saveInquiry(payload);
+          saved = true;
+        }
+      } catch (err) {
+        console.error('Database save failed:', err);
+        alert('ጥያቄውን ወደ Database ማስቀመጥ አልተቻለም። እባክዎ በWhatsApp ይላኩ ወይም በኋላ ይሞክሩ።');
+      }
+      if (saved) alert('ጥያቄዎ በድርጅቱ ሲስተም ተመዝግቧል። የመጨረሻ ማረጋገጫ በስልክ ይደረጋል።');
+
+      if (platform === 'whatsapp') {
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+        if (outboundTab) outboundTab.location.href = url; else window.location.href = url;
+      } else if (platform === 'telegram') {
+        const url = `https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`;
+        if (outboundTab) outboundTab.location.href = url; else window.location.href = url;
+      } else if (platform === 'email') {
+        window.location.href = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encoded}`;
+      }
+    }
+
+    function copyQuoteSummary() {
+      const form = document.getElementById('quoteForm');
+      if (!form.reportValidity()) return;
+
+      const { text } = buildInquiryMessage();
+      const dict = translations[currentLang] || translations.en;
+      const feedback = document.getElementById('copyFeedback');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          feedback.textContent = dict.copiedMsg;
+        }).catch(() => {
+          feedback.textContent = "";
+        });
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    renderRouteTable();
+    toggleFormFields();
+    calculateTotal();
+  </script>
+  <script>
+    // Keep this link public; the admin page itself requires Supabase authentication.
+    document.addEventListener('DOMContentLoaded', () => {
+      const footer = document.querySelector('footer');
+      if (footer && !document.getElementById('demeAdminLink')) {
+        const link = document.createElement('a');
+        link.id = 'demeAdminLink'; link.href = '/admin.html'; link.textContent = 'Admin Login';
+        link.style.cssText = 'display:inline-block;margin:12px 0;color:#64748b;font-size:12px;text-decoration:none';
+        footer.appendChild(link);
+      }
+    });
+  </script>
+</body>
+</html>
