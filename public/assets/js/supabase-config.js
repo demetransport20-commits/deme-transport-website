@@ -4,5 +4,5 @@
  */
 window.DEME_SUPABASE_CONFIG = {
   url: 'PASTE_SUPABASE_PROJECT_URL_HERE',
-  anonKey: 'PASTE_SUPABASE_ANON_PUBLIC_KEY_HERE'
+  anonKey: 'sb_publishable_6c-4Qz1x7ljI2dCSj_6wWw_s5SzadXf'
 };
