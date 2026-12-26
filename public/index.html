@@ -1,84 +1,22 @@
-(function () {
-  const cfg = window.DEME_SUPABASE_CONFIG || {};
-  let client = null;
-  const configured = () => !!(window.supabase && cfg.url && cfg.anonKey &&
-    cfg.url.startsWith('https://') && !cfg.url.includes('PASTE_') && !cfg.anonKey.includes('PASTE_'));
-  if (configured()) client = window.supabase.createClient(cfg.url, cfg.anonKey);
-
-  window.DEME_DB = {
-    isConfigured: configured,
-    client: () => client,
-    async saveInquiry(payload) {
-      if (!client) throw new Error('Database is not configured');
-      const { error } = await client.from('inquiries').insert(payload);
-      if (error) throw error;
-      return true;
-    },
-    async loadPublicRates() {
-      if (!client) return [];
-      const { data, error } = await client.from('route_rates')
-        .select('id,corridor,origin,destination,rate_etb,active')
-        .eq('active', true).order('origin');
-      if (error) throw error;
-      return data || [];
-    },
-    async loadPublicVehicles() {
-      if (!client) return [];
-      const { data, error } = await client.from('vehicles')
-        .select('*');
-      if (error) throw error;
-      return data || [];
-    }
-  };
-
-  function escapeHtml(v) {
-    return String(v ?? '').replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-  }
-
-  document.addEventListener('DOMContentLoaded', async () => {
-    if (!client) return;
-
-    try {
-      const rows = await window.DEME_DB.loadPublicRates();
-      if (Array.isArray(window.dailyRates)) {
-        const labels = {
-          djibouti: { en: 'Djibouti', am: 'ጅቡቲ', om: 'Jibuutii' },
-          domestic: { en: 'Domestic', am: 'የሀገር ውስጥ', om: 'Keessaa' }
-        };
-        window.dailyRates = rows.map(r => ({
-          id: r.id, corridor: r.corridor,
-          label: labels[r.corridor] || labels.domestic,
-          origin: r.origin, destination: r.destination, rate: Number(r.rate_etb)
-        }));
-        if (typeof window.renderRouteTable === 'function') window.renderRouteTable();
-      }
-    } catch (e) { console.warn('Could not load shared route rates:', e); }
-
-    try {
-      const vehicles = await window.DEME_DB.loadPublicVehicles();
-      const tbody = document.getElementById('publicFleetBody');
-      if (tbody) {
-        if (!vehicles.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No vehicles listed yet.</td></tr>';
-        } else {
-          tbody.innerHTML = vehicles.map(v => `
-            <tr>
-              <td><strong>${escapeHtml(v.plate_number || v.plate || '')}</strong></td>
-              <td>${escapeHtml(v.ownership || v.owner || '')}</td>
-              <td>${escapeHtml(v.truck_type || v.type || '')}</td>
-              <td>${escapeHtml(v.capacity_quintals ?? v.capacity ?? '')}</td>
-              <td>${escapeHtml(v.driver_name || v.driver || '')}</td>
-              <td>${escapeHtml(v.status || 'Active')}</td>
-            </tr>
-          `).join('');
-        }
-      }
-    } catch (e) {
-      console.warn('Could not load public fleet:', e);
-      const tbody = document.getElementById('publicFleetBody');
-      if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Unable to load fleet right now.</td></tr>';
-    }
-  });
-})();
+<div id="liveFleetSection" style="margin-top:28px">
+  <h3 style="color:var(--primary);font-size:1.2rem;margin-bottom:12px">
+    <i class="fas fa-truck-moving" style="color:var(--accent)"></i> Registered Fleet
+  </h3>
+  <div class="table-responsive" style="background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden">
+    <table class="rates-table">
+      <thead>
+        <tr>
+          <th>Plate</th>
+          <th>Ownership</th>
+          <th>Type</th>
+          <th>Capacity</th>
+          <th>Driver</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="publicFleetBody">
+        <tr><td colspan="6" style="text-align:center;color:var(--muted)">Loading fleet...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
