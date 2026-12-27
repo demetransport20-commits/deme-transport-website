@@ -92,6 +92,7 @@
           <button data-tab="shipments">Shipments</button>
           <button data-tab="rates">Route rates</button>
           <button data-tab="documents">Documents</button>
+          <button data-tab="expenses">Expenses &amp; Profit</button>
         </div>
 
         <div id="tab-inquiries">
@@ -212,6 +213,43 @@
           </div>
         </div>
 
+        <div id="tab-expenses" class="hidden">
+          <div class="sec-head">
+            <h2>Trip Expense &amp; Net Profit Tracker</h2>
+            <button type="button" class="excel" onclick="exportTableToExcel('expensesBody', 'DEME_Trip_Profit', ['Date','Plate','Route','Revenue','Total Cost','Net Profit','Margin %'])">Export to Excel</button>
+          </div>
+
+          <div class="grid" style="margin-bottom:16px">
+            <div class="panel"><div class="muted">Total Freight Revenue</div><div id="totalRevenue" class="stat">0</div></div>
+            <div class="panel"><div class="muted">Total Trip Expenses</div><div id="totalExpenses" class="stat">0</div></div>
+            <div class="panel"><div class="muted">Net Profit (ETB)</div><div id="totalProfit" class="stat">0</div></div>
+          </div>
+
+          <form id="expenseForm">
+            <div class="grid">
+              <div><label>Date</label><input id="eDate" type="date" required></div>
+              <div><label>Plate number</label><input id="ePlate" placeholder="e.g. ET-3 A29807" required></div>
+              <div><label>Route</label><input id="eRoute" placeholder="Djibouti → Adama" required></div>
+              <div><label>Freight revenue (ETB)</label><input id="eRevenue" type="number" step="0.01" min="0" required></div>
+              <div><label>Fuel (ETB)</label><input id="eFuel" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Driver per diem (ETB)</label><input id="ePerDiem" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Garage / Repair (ETB)</label><input id="eGarage" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Commission (ETB)</label><input id="eCommission" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Other cost (ETB)</label><input id="eOther" type="number" step="0.01" min="0" value="0"></div>
+            </div>
+            <button type="submit" class="gold">Save trip record</button>
+          </form>
+
+          <div class="tablewrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Plate</th><th>Route</th><th>Revenue</th><th>Total Cost</th><th>Net Profit</th><th>Margin %</th><th>Action</th></tr>
+              </thead>
+              <tbody id="expensesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <p id="actionMsg" class="muted"></p>
       </div>
     </section>
@@ -280,6 +318,10 @@
         return String(v ?? '').replace(/[&<>"']/g, m => ({
           '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[m]));
+      }
+
+      function fmtETB(n) {
+        return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
       function daysUntil(dateStr) {
@@ -365,9 +407,9 @@
         }
       };
 
-      const form = document.getElementById('docForm');
-      if (form) {
-        form.addEventListener('submit', async (e) => {
+      const docForm = document.getElementById('docForm');
+      if (docForm) {
+        docForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const payload = {
             plate_number: document.getElementById('docPlate').value.trim(),
@@ -379,7 +421,7 @@
           const { error } = await db.from('fleet_documents').insert(payload);
           const msg = document.getElementById('actionMsg');
           if (!error) {
-            form.reset();
+            docForm.reset();
             if (msg) { msg.textContent = 'Document saved.'; msg.className = 'ok'; }
             loadDocuments();
           } else if (msg) {
@@ -389,28 +431,142 @@
         });
       }
 
+      function calcTripMetrics(r) {
+        const rev = Number(r.freight_revenue || 0);
+        const cost =
+          Number(r.fuel_cost || 0) +
+          Number(r.driver_per_diem || 0) +
+          Number(r.garage_cost || 0) +
+          Number(r.commission_cost || 0) +
+          Number(r.other_cost || 0);
+        const profit = rev - cost;
+        const margin = rev > 0 ? ((profit / rev) * 100).toFixed(1) + '%' : '0.0%';
+        return { rev, cost, profit, margin };
+      }
+
+      async function loadExpenses() {
+        const { data: { session } } = await db.auth.getSession();
+        if (!session) return;
+
+        const { data, error } = await db
+          .from('trip_expenses')
+          .select('*')
+          .order('trip_date', { ascending: false });
+
+        if (error) {
+          console.warn('Expenses load error:', error);
+          return;
+        }
+
+        const rows = data || [];
+        const tbody = document.getElementById('expensesBody');
+        let sumRev = 0, sumCost = 0, sumProfit = 0;
+
+        if (!tbody) return;
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No trip records yet.</td></tr>';
+        } else {
+          tbody.innerHTML = rows.map(r => {
+            const m = calcTripMetrics(r);
+            sumRev += m.rev;
+            sumCost += m.cost;
+            sumProfit += m.profit;
+            const profitColor = m.profit >= 0 ? '#065f46' : '#991b1b';
+            return `
+              <tr>
+                <td>${escapeHtml(r.trip_date)}</td>
+                <td><strong>${escapeHtml(r.plate_number)}</strong></td>
+                <td>${escapeHtml(r.route)}</td>
+                <td>${fmtETB(m.rev)}</td>
+                <td>${fmtETB(m.cost)}</td>
+                <td style="font-weight:700;color:${profitColor}">${fmtETB(m.profit)}</td>
+                <td>${m.margin}</td>
+                <td><button type="button" class="danger" onclick="deleteTripExpense('${escapeHtml(r.id)}')">Delete</button></td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        const revEl = document.getElementById('totalRevenue');
+        const expEl = document.getElementById('totalExpenses');
+        const profEl = document.getElementById('totalProfit');
+        if (revEl) revEl.textContent = fmtETB(sumRev);
+        if (expEl) expEl.textContent = fmtETB(sumCost);
+        if (profEl) {
+          profEl.textContent = fmtETB(sumProfit);
+          profEl.style.color = sumProfit >= 0 ? '#065f46' : '#991b1b';
+        }
+      }
+
+      window.deleteTripExpense = async function (id) {
+        const { error } = await db.from('trip_expenses').delete().eq('id', id);
+        const msg = document.getElementById('actionMsg');
+        if (!error) {
+          if (msg) { msg.textContent = 'Trip record deleted.'; msg.className = 'ok'; }
+          loadExpenses();
+        } else if (msg) {
+          msg.textContent = 'Could not delete trip record: ' + error.message;
+          msg.className = 'error';
+        }
+      };
+
+      const expenseForm = document.getElementById('expenseForm');
+      if (expenseForm) {
+        expenseForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = {
+            trip_date: document.getElementById('eDate').value,
+            plate_number: document.getElementById('ePlate').value.trim(),
+            route: document.getElementById('eRoute').value.trim(),
+            freight_revenue: Number(document.getElementById('eRevenue').value || 0),
+            fuel_cost: Number(document.getElementById('eFuel').value || 0),
+            driver_per_diem: Number(document.getElementById('ePerDiem').value || 0),
+            garage_cost: Number(document.getElementById('eGarage').value || 0),
+            commission_cost: Number(document.getElementById('eCommission').value || 0),
+            other_cost: Number(document.getElementById('eOther').value || 0)
+          };
+          const { error } = await db.from('trip_expenses').insert(payload);
+          const msg = document.getElementById('actionMsg');
+          if (!error) {
+            expenseForm.reset();
+            if (msg) { msg.textContent = 'Trip record saved.'; msg.className = 'ok'; }
+            loadExpenses();
+          } else if (msg) {
+            msg.textContent = 'Could not save trip record: ' + error.message;
+            msg.className = 'error';
+          }
+        });
+      }
+
       document.querySelectorAll('.tabs button').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.getAttribute('data-tab');
           const docTab = document.getElementById('tab-documents');
-          if (docTab) {
-            docTab.classList.toggle('hidden', target !== 'documents');
-          }
-          if (target === 'documents') {
+          const expTab = document.getElementById('tab-expenses');
+
+          if (docTab) docTab.classList.toggle('hidden', target !== 'documents');
+          if (expTab) expTab.classList.toggle('hidden', target !== 'expenses');
+
+          if (target === 'documents' || target === 'expenses') {
             document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b === btn));
             ['tab-inquiries', 'tab-vehicles', 'tab-shipments', 'tab-rates'].forEach(id => {
               const el = document.getElementById(id);
               if (el) el.classList.add('hidden');
             });
-            loadDocuments();
+            if (target === 'documents') loadDocuments();
+            if (target === 'expenses') loadExpenses();
           }
         });
       });
 
       document.addEventListener('DOMContentLoaded', () => {
         loadDocuments();
+        loadExpenses();
         db.auth.onAuthStateChange((_event, session) => {
-          if (session) loadDocuments();
+          if (session) {
+            loadDocuments();
+            loadExpenses();
+          }
         });
       });
     })();
