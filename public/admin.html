@@ -389,6 +389,24 @@
         });
       }
 
+      document.querySelectorAll('.tabs button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          const docTab = document.getElementById('tab-documents');
+          if (docTab) {
+            docTab.classList.toggle('hidden', target !== 'documents');
+          }
+          if (target === 'documents') {
+            document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+            ['tab-inquiries', 'tab-vehicles', 'tab-shipments', 'tab-rates'].forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.classList.add('hidden');
+            });
+            loadDocuments();
+          }
+        });
+      });
+
       document.addEventListener('DOMContentLoaded', () => {
         loadDocuments();
         db.auth.onAuthStateChange((_event, session) => {
