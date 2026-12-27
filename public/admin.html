@@ -46,6 +46,17 @@
     .error{color:#b42318}
     .ok{color:#087443}
     @media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.panel{padding:16px}}
+    @media print {
+      body * { visibility: hidden; }
+      #printSheet, #printSheet * { visibility: visible; }
+      #printSheet {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 28px;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+      }
+    }
   </style>
 </head>
 <body>
@@ -253,6 +264,8 @@
         <p id="actionMsg" class="muted"></p>
       </div>
     </section>
+
+    <div id="printSheet" class="hidden"></div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -322,6 +335,78 @@
 
       function fmtETB(n) {
         return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      window.printWaybill = function (docData) {
+        const sheet = document.getElementById('printSheet');
+        if (!sheet) return;
+        const now = new Date().toLocaleString();
+        const rowsHtml = Object.entries(docData.fields || {}).map(([label, val]) =>
+          `<tr><td style="padding:8px;border-bottom:1px solid #e2e8f0"><strong>${escapeHtml(label)}</strong></td><td style="padding:8px;border-bottom:1px solid #e2e8f0">${escapeHtml(val || '-')}</td></tr>`
+        ).join('');
+
+        sheet.innerHTML = `
+          <div style="border:2px solid #0b253c;border-radius:12px;padding:24px;max-width:780px;margin:auto">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f39c12;padding-bottom:12px;margin-bottom:18px">
+              <div>
+                <h2 style="margin:0;color:#0b253c">DEME TRANSPORT</h2>
+                <div style="color:#64748b;font-size:13px">${escapeHtml(docData.subtitle || 'Freight Waybill / Dispatch Receipt')}</div>
+              </div>
+              <div style="text-align:right;font-size:13px;color:#475569">
+                <div><strong>Ref:</strong> ${escapeHtml(docData.ref || '-')}</div>
+                <div><strong>Printed:</strong> ${escapeHtml(now)}</div>
+              </div>
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:14px">${rowsHtml}</table>
+            <div style="margin-top:36px;display:flex;justify-content:space-between;font-size:13px;color:#475569">
+              <div>Dispatcher Signature: ____________________</div>
+              <div>Driver / Receiver: ____________________</div>
+            </div>
+          </div>
+        `;
+        sheet.classList.remove('hidden');
+        window.print();
+        setTimeout(() => sheet.classList.add('hidden'), 500);
+      };
+
+      function attachShipmentPdfButtons() {
+        const tbody = document.getElementById('shipmentsBody');
+        if (!tbody) return;
+        for (const row of tbody.rows) {
+          if (row.dataset.pdfAdded) continue;
+          const lastCell = row.cells[row.cells.length - 1];
+          if (!lastCell) continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ghost';
+          btn.style.marginLeft = '6px';
+          btn.style.padding = '6px 10px';
+          btn.style.fontSize = '12px';
+          btn.textContent = 'PDF';
+          btn.addEventListener('click', () => {
+            const cells = row.cells;
+            const statusSel = cells[3]?.querySelector('select');
+            const locInp = cells[4]?.querySelector('input');
+            window.printWaybill({
+              ref: cells[0]?.innerText.trim(),
+              subtitle: 'Freight Waybill / Dispatch Receipt',
+              fields: {
+                'Tracking Code': cells[0]?.innerText.trim(),
+                'Route': cells[1]?.innerText.trim(),
+                'Vehicle Plate': cells[2]?.innerText.trim(),
+                'Status / Update': statusSel ? statusSel.value : cells[3]?.innerText.trim(),
+                'Current Location': locInp ? locInp.value : cells[4]?.innerText.trim()
+              }
+            });
+          });
+          lastCell.appendChild(btn);
+          row.dataset.pdfAdded = '1';
+        }
+      }
+
+      const shipmentsBody = document.getElementById('shipmentsBody');
+      if (shipmentsBody) {
+        new MutationObserver(attachShipmentPdfButtons).observe(shipmentsBody, { childList: true });
       }
 
       function daysUntil(dateStr) {
@@ -481,7 +566,22 @@
                 <td>${fmtETB(m.cost)}</td>
                 <td style="font-weight:700;color:${profitColor}">${fmtETB(m.profit)}</td>
                 <td>${m.margin}</td>
-                <td><button type="button" class="danger" onclick="deleteTripExpense('${escapeHtml(r.id)}')">Delete</button></td>
+                <td>
+                  <button type="button" class="ghost" style="padding:6px 10px;font-size:12px" onclick='printWaybill(${JSON.stringify({
+                    ref: `${r.trip_date}-${r.plate_number}`,
+                    subtitle: 'Trip Profit & Settlement Statement',
+                    fields: {
+                      'Trip Date': r.trip_date,
+                      'Vehicle Plate': r.plate_number,
+                      'Route': r.route,
+                      'Freight Revenue (ETB)': fmtETB(m.rev),
+                      'Total Expenses (ETB)': fmtETB(m.cost),
+                      'Net Profit (ETB)': fmtETB(m.profit),
+                      'Profit Margin': m.margin
+                    }
+                  })})'>PDF</button>
+                  <button type="button" class="danger" onclick="deleteTripExpense('${escapeHtml(r.id)}')">Delete</button>
+                </td>
               </tr>
             `;
           }).join('');
@@ -560,6 +660,7 @@
       });
 
       document.addEventListener('DOMContentLoaded', () => {
+        attachShipmentPdfButtons();
         loadDocuments();
         loadExpenses();
         db.auth.onAuthStateChange((_event, session) => {
