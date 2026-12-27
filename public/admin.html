@@ -25,6 +25,7 @@
     button.ghost{background:#e8eef4;color:var(--navy)}
     button.excel{background:#107c41;color:#fff;font-size:13px;padding:9px 14px}
     button.excel:hover{background:#0b5c2f}
+    button.danger{background:#fee2e2;color:#b91c1c;padding:6px 10px;font-size:12px}
     .sec-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
     .sec-head h2{margin:0}
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
@@ -36,6 +37,12 @@
     th{background:#f8fafc}
     .stat{font-size:26px;font-weight:800;color:var(--navy)}
     .notice{padding:12px;border-radius:9px;background:#fff7e6;color:#754800;margin:12px 0}
+    .alert-banner{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;color:#991b1b;padding:14px 18px;border-radius:12px;margin-bottom:20px}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+    .badge-expired{background:#fee2e2;color:#991b1b}
+    .badge-urgent{background:#fef2f2;color:#b91c1c}
+    .badge-soon{background:#fef3c7;color:#92400e}
+    .badge-valid{background:#ecfdf5;color:#065f46}
     .error{color:#b42318}
     .ok{color:#087443}
     @media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.panel{padding:16px}}
@@ -70,6 +77,12 @@
         <div class="panel"><div class="muted">New inquiries</div><div id="newCount" class="stat">—</div></div>
         <div class="panel"><div class="muted">Vehicles</div><div id="vehicleCount" class="stat">—</div></div>
         <div class="panel"><div class="muted">Active shipments</div><div id="shipmentCount" class="stat">—</div></div>
+        <div class="panel"><div class="muted">Doc alerts (≤30d)</div><div id="docAlertCount" class="stat">—</div></div>
+      </div>
+
+      <div id="docExpiryBanner" class="alert-banner hidden">
+        <strong>Document Expiry Alerts:</strong>
+        <span id="docExpirySummary"></span>
       </div>
 
       <div class="panel">
@@ -78,6 +91,7 @@
           <button data-tab="vehicles">Fleet</button>
           <button data-tab="shipments">Shipments</button>
           <button data-tab="rates">Route rates</button>
+          <button data-tab="documents">Documents</button>
         </div>
 
         <div id="tab-inquiries">
@@ -165,6 +179,39 @@
           </div>
         </div>
 
+        <div id="tab-documents" class="hidden">
+          <div class="sec-head">
+            <h2>Vehicle &amp; Driver Document Expiry</h2>
+            <button type="button" class="excel" onclick="exportTableToExcel('docTableBody', 'DEME_Documents', ['Plate','Driver','Document','Doc #','Expiry Date','Days Left','Status'])">Export to Excel</button>
+          </div>
+          <form id="docForm">
+            <div class="grid">
+              <div><label>Plate number</label><input id="docPlate" placeholder="e.g. ET-3-29807" required></div>
+              <div><label>Driver name</label><input id="docDriver" placeholder="Driver name"></div>
+              <div>
+                <label>Document type</label>
+                <select id="docType" required>
+                  <option value="bolo">Annual Inspection (ቦሎ)</option>
+                  <option value="insurance">Insurance (ኢንሹራንስ)</option>
+                  <option value="cargo_permit">Transport Permit (ፍቃድ)</option>
+                  <option value="license">Driver License (መንጃ ፍቃድ)</option>
+                </select>
+              </div>
+              <div><label>Doc / Policy #</label><input id="docNumber" placeholder="Policy or receipt #"></div>
+              <div><label>Expiry date</label><input id="docExpiry" type="date" required></div>
+            </div>
+            <button type="submit">Save document</button>
+          </form>
+          <div class="tablewrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Plate</th><th>Driver</th><th>Document</th><th>Doc #</th><th>Expiry Date</th><th>Days Left</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="docTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <p id="actionMsg" class="muted"></p>
       </div>
     </section>
@@ -215,6 +262,140 @@
       link.click();
       document.body.removeChild(link);
     }
+
+    (function () {
+      const cfg = window.DEME_SUPABASE_CONFIG || {};
+      if (!window.supabase || !cfg.url || !cfg.anonKey) return;
+      const db = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+      const DOC_LABELS = {
+        bolo: 'Annual Inspection (ቦሎ)',
+        insurance: 'Insurance (ኢንሹራንስ)',
+        cargo_permit: 'Transport Permit (ፍቃድ)',
+        license: 'Driver License (መንጃ ፍቃድ)',
+        other: 'Other'
+      };
+
+      function escapeHtml(v) {
+        return String(v ?? '').replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function daysUntil(dateStr) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(dateStr + 'T00:00:00');
+        return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      }
+
+      function statusBadge(days) {
+        if (days < 0) return '<span class="badge badge-expired">Expired</span>';
+        if (days <= 15) return '<span class="badge badge-urgent">Urgent</span>';
+        if (days <= 30) return '<span class="badge badge-soon">Due Soon</span>';
+        return '<span class="badge badge-valid">Valid</span>';
+      }
+
+      async function loadDocuments() {
+        const { data: { session } } = await db.auth.getSession();
+        if (!session) return;
+
+        const { data, error } = await db
+          .from('fleet_documents')
+          .select('*')
+          .order('expiry_date', { ascending: true });
+
+        if (error) {
+          console.warn('Documents load error:', error);
+          return;
+        }
+
+        const rows = data || [];
+        const tbody = document.getElementById('docTableBody');
+        const banner = document.getElementById('docExpiryBanner');
+        const summary = document.getElementById('docExpirySummary');
+        const countEl = document.getElementById('docAlertCount');
+
+        const alerts = rows.filter(r => daysUntil(r.expiry_date) <= 30);
+        const expiredCount = alerts.filter(r => daysUntil(r.expiry_date) < 0).length;
+        const dueCount = alerts.length - expiredCount;
+
+        if (countEl) countEl.textContent = String(alerts.length);
+        if (banner && summary) {
+          if (alerts.length) {
+            summary.textContent = ` ${expiredCount} expired, ${dueCount} expiring within 30 days.`;
+            banner.classList.remove('hidden');
+          } else {
+            banner.classList.add('hidden');
+          }
+        }
+
+        if (!tbody) return;
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No documents recorded yet.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(r => {
+          const d = daysUntil(r.expiry_date);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(r.plate_number)}</strong></td>
+              <td>${escapeHtml(r.driver_name || '-')}</td>
+              <td>${escapeHtml(DOC_LABELS[r.doc_type] || r.doc_type)}</td>
+              <td>${escapeHtml(r.doc_number || '-')}</td>
+              <td>${escapeHtml(r.expiry_date)}</td>
+              <td>${d < 0 ? `${Math.abs(d)}d ago` : `${d}d`}</td>
+              <td>${statusBadge(d)}</td>
+              <td><button type="button" class="danger" onclick="deleteFleetDoc('${escapeHtml(r.id)}')">Delete</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.deleteFleetDoc = async function (id) {
+        const { error } = await db.from('fleet_documents').delete().eq('id', id);
+        const msg = document.getElementById('actionMsg');
+        if (!error) {
+          if (msg) { msg.textContent = 'Document deleted.'; msg.className = 'ok'; }
+          loadDocuments();
+        } else if (msg) {
+          msg.textContent = 'Could not delete document: ' + error.message;
+          msg.className = 'error';
+        }
+      };
+
+      const form = document.getElementById('docForm');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = {
+            plate_number: document.getElementById('docPlate').value.trim(),
+            driver_name: document.getElementById('docDriver').value.trim() || null,
+            doc_type: document.getElementById('docType').value,
+            doc_number: document.getElementById('docNumber').value.trim() || null,
+            expiry_date: document.getElementById('docExpiry').value
+          };
+          const { error } = await db.from('fleet_documents').insert(payload);
+          const msg = document.getElementById('actionMsg');
+          if (!error) {
+            form.reset();
+            if (msg) { msg.textContent = 'Document saved.'; msg.className = 'ok'; }
+            loadDocuments();
+          } else if (msg) {
+            msg.textContent = 'Could not save document: ' + error.message;
+            msg.className = 'error';
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadDocuments();
+        db.auth.onAuthStateChange((_event, session) => {
+          if (session) loadDocuments();
+        });
+      });
+    })();
   </script>
 </body>
 </html>
