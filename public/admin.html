@@ -348,7 +348,7 @@
 
       function nextWaybillRef() {
         const key = 'deme_waybill_seq';
-        const next = (Number(localStorage.getItem(key) || '0') + 1);
+        const next = Number(localStorage.getItem(key) || '0') + 1;
         localStorage.setItem(key, String(next));
         return 'DMT-' + String(next).padStart(4, '0');
       }
@@ -358,7 +358,14 @@
         if (!sheet) return;
         const refNo = docData.ref || nextWaybillRef();
         const now = new Date().toLocaleString();
-        const rowsHtml = Object.entries(docData.fields || {}).map(([label, val]) =>
+
+        const mergedFields = {
+          'Driver Name': docData.driverName || 'አና',
+          'Driver Phone': docData.driverPhone || '-',
+          ...(docData.fields || {})
+        };
+
+        const rowsHtml = Object.entries(mergedFields).map(([label, val]) =>
           `<tr><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0"><strong>${escapeHtml(label)}</strong></td><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0">${escapeHtml(val || '-')}</td></tr>`
         ).join('');
 
@@ -381,6 +388,7 @@
             <div style="background:#f8fafc;padding:9px 22px;border-bottom:1px solid #e2e8f0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#334155">
               <span><strong>Tel:</strong> 0967555552 / 0967555557</span>
               <span><strong>Email:</strong> demetransport20@gmail.com</span>
+              <span><strong>Location:</strong> Adama, Ethiopia</span>
               <span><strong>Web:</strong> demetransport.com</span>
               <span><strong>Ref No:</strong> <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-weight:800">${escapeHtml(refNo)}</span></span>
             </div>
@@ -389,7 +397,7 @@
               <table style="width:100%;border-collapse:collapse;font-size:14px">${rowsHtml}</table>
               <div style="margin-top:28px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#475569">
                 <div>Dispatcher Signature: ____________________</div>
-                <div>Driver / Receiver: ____________________</div>
+                <div>Driver / Receiver (${escapeHtml(docData.driverName || 'አና')}): ____________________</div>
               </div>
             </div>
           </div>
@@ -417,8 +425,12 @@
             const cells = row.cells;
             const statusSel = cells[3]?.querySelector('select');
             const locInp = cells[4]?.querySelector('input');
+            const driverName = prompt('የሹፌር ስም:', 'አና') || 'አና';
+            const driverPhone = prompt('የሹፌር ስልክ ቁጥር:', '') || '-';
             window.printWaybill({
               ref: nextWaybillRef(),
+              driverName,
+              driverPhone,
               subtitle: 'Freight Waybill / Dispatch Receipt',
               fields: {
                 'Tracking Code': cells[0]?.innerText.trim(),
@@ -559,6 +571,18 @@
         return { rev, cost, profit, margin };
       }
 
+      window.printTripPdf = function (payload) {
+        const driverName = prompt('የሹፌር ስም:', 'አና') || 'አና';
+        const driverPhone = prompt('የሹፌር ስልክ ቁጥር:', '') || '-';
+        window.printWaybill({
+          ref: nextWaybillRef(),
+          driverName,
+          driverPhone,
+          subtitle: 'Trip Profit & Settlement Statement',
+          fields: payload
+        });
+      };
+
       async function loadExpenses() {
         const { data: { session } } = await db.auth.getSession();
         if (!session) return;
@@ -597,18 +621,14 @@
                 <td style="font-weight:700;color:${profitColor}">${fmtETB(m.profit)}</td>
                 <td>${m.margin}</td>
                 <td>
-                  <button type="button" class="ghost" style="padding:6px 10px;font-size:12px" onclick='printWaybill(${JSON.stringify({
-                    ref: nextWaybillRef(),
-                    subtitle: 'Trip Profit & Settlement Statement',
-                    fields: {
-                      'Trip Date': r.trip_date,
-                      'Vehicle Plate': r.plate_number,
-                      'Route': r.route,
-                      'Freight Revenue (ETB)': fmtETB(m.rev),
-                      'Total Expenses (ETB)': fmtETB(m.cost),
-                      'Net Profit (ETB)': fmtETB(m.profit),
-                      'Profit Margin': m.margin
-                    }
+                  <button type="button" class="ghost" style="padding:6px 10px;font-size:12px" onclick='printTripPdf(${JSON.stringify({
+                    'Trip Date': r.trip_date,
+                    'Vehicle Plate': r.plate_number,
+                    'Route': r.route,
+                    'Freight Revenue (ETB)': fmtETB(m.rev),
+                    'Total Expenses (ETB)': fmtETB(m.cost),
+                    'Net Profit (ETB)': fmtETB(m.profit),
+                    'Profit Margin': m.margin
                   })})'>PDF</button>
                   <button type="button" class="danger" onclick="deleteTripExpense('${escapeHtml(r.id)}')">Delete</button>
                 </td>
