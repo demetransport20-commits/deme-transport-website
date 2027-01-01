@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DEME Transport | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0b253c;--gold:#f39c12;--bg:#f3f6f9;--ink:#172638;--muted:#64748b;--line:#e2e8f0}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px 'Plus Jakarta Sans','Noto Sans Ethiopic',sans-serif}
+    .top{background:var(--navy);color:#fff;padding:18px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .top a{color:#fff}
+    .wrap{max-width:1200px;margin:28px auto;padding:0 18px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 8px 28px #0b253c0b}
+    .hidden{display:none!important}
+    h1,h2{margin:0 0 14px}
+    h1{font-size:24px}
+    h2{font-size:19px}
+    .muted{color:var(--muted)}
+    input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:5px 0 12px}
+    button{border:0;border-radius:9px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+    button.gold{background:var(--gold);color:#142536}
+    button.ghost{background:#e8eef4;color:var(--navy)}
+    button.excel{background:#107c41;color:#fff;font-size:13px;padding:9px 14px}
+    button.excel:hover{background:#0b5c2f}
+    button.danger{background:#fee2e2;color:#b91c1c;padding:6px 10px;font-size:12px}
+    .sec-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+    .sec-head h2{margin:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .tabs button.active{background:var(--gold);color:#142536}
+    .tablewrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:700px}
+    th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}
+    th{background:#f8fafc}
+    .stat{font-size:26px;font-weight:800;color:var(--navy)}
+    .notice{padding:12px;border-radius:9px;background:#fff7e6;color:#754800;margin:12px 0}
+    .alert-banner{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid #dc2626;color:#991b1b;padding:14px 18px;border-radius:12px;margin-bottom:20px}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+    .badge-expired{background:#fee2e2;color:#991b1b}
+    .badge-urgent{background:#fef2f2;color:#b91c1c}
+    .badge-soon{background:#fef3c7;color:#92400e}
+    .badge-valid{background:#ecfdf5;color:#065f46}
+    .error{color:#b42318}
+    .ok{color:#087443}
+    @media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.panel{padding:16px}}
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body > *:not(#printSheet) {
+        display: none !important;
+      }
+      #printSheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <strong>DEME TRANSPORT</strong>
+      <div class="muted" style="color:#cbd5e1">Administration Portal</div>
+    </div>
+    <div>
+      <a href="./index.html">View Website</a>
+      <button id="logoutBtn" class="ghost hidden" type="button">Sign out</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="loginPanel" class="panel" style="max-width:460px;margin:60px auto">
+      <h1>Admin Login</h1>
+      <p class="muted">የድርጅቱ አስተዳዳሪ ብቻ ይግባ።</p>
+      <label>Email</label>
+      <input id="email" type="email" autocomplete="username">
+      <label>Password</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <button id="loginBtn" type="button">Sign in</button>
+      <p id="loginMsg" class="muted"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="grid">
+        <div class="panel"><div class="muted">New inquiries</div><div id="newCount" class="stat">—</div></div>
+        <div class="panel"><div class="muted">Vehicles</div><div id="vehicleCount" class="stat">—</div></div>
+        <div class="panel"><div class="muted">Active shipments</div><div id="shipmentCount" class="stat">—</div></div>
+        <div class="panel"><div class="muted">Doc alerts (≤30d)</div><div id="docAlertCount" class="stat">—</div></div>
+      </div>
+
+      <div id="docExpiryBanner" class="alert-banner hidden">
+        <strong>Document Expiry Alerts:</strong>
+        <span id="docExpirySummary"></span>
+      </div>
+
+      <div class="panel">
+        <div class="tabs">
+          <button class="active" data-tab="inquiries">Inquiries</button>
+          <button data-tab="vehicles">Fleet</button>
+          <button data-tab="shipments">Shipments</button>
+          <button data-tab="rates">Route rates</button>
+          <button data-tab="documents">Documents</button>
+          <button data-tab="expenses">Expenses &amp; Profit</button>
+        </div>
+
+        <div id="tab-inquiries">
+          <div class="sec-head">
+            <h2>Customer &amp; Partner Requests</h2>
+            <button type="button" class="excel" onclick="exportTableToExcel('inquiriesBody', 'DEME_Inquiries', ['Date','Type','Name / Phone','Route','Quantity','Offered ETB','Status'])">Export to Excel</button>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Type</th><th>Name / Phone</th><th>Route</th><th>Quantity</th><th>Offered ETB</th><th>Status</th><th>Save</th></tr>
+              </thead>
+              <tbody id="inquiriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-vehicles" class="hidden">
+          <div class="sec-head">
+            <h2>Fleet register</h2>
+            <button type="button" class="excel" onclick="exportTableToExcel('vehiclesBody', 'DEME_Fleet', ['Plate','Owner','Type','Capacity','Driver','Status'])">Export to Excel</button>
+          </div>
+          <div class="grid">
+            <div><label>Plate number</label><input id="vPlate" placeholder="e.g. ET-3-29807"></div>
+            <div><label>Ownership</label><select id="vOwner"><option value="company">Company-owned</option><option value="partner">Partner</option></select></div>
+            <div><label>Truck type</label><input id="vType" placeholder="Trailer / Isuzu..."></div>
+            <div><label>Capacity (quintals)</label><input id="vCapacity" type="number"></div>
+            <div><label>Driver name</label><input id="vDriver"></div>
+            <div><label>Driver phone</label><input id="vPhone"></div>
+          </div>
+          <button id="addVehicle">Add vehicle</button>
+          <div class="tablewrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Plate</th><th>Owner</th><th>Type</th><th>Capacity</th><th>Driver</th><th>Status</th></tr>
+              </thead>
+              <tbody id="vehiclesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-shipments" class="hidden">
+          <div class="sec-head">
+            <h2>Register shipment / tracking</h2>
+            <button type="button" class="excel" onclick="exportTableToExcel('shipmentsBody', 'DEME_Shipments', ['Tracking','Route','Vehicle','Status / Update','Current location','Last update'])">Export to Excel</button>
+          </div>
+          <div class="grid">
+            <div><label>Tracking code</label><input id="sCode" placeholder="DEME-2026-0001"></div>
+            <div><label>Origin</label><input id="sOrigin"></div>
+            <div><label>Destination</label><input id="sDestination"></div>
+            <div><label>Cargo description</label><input id="sCargo"></div>
+            <div><label>Vehicle plate</label><input id="sPlate"></div>
+            <div><label>Current location</label><input id="sLocation"></div>
+            <div><label>Status</label><select id="sStatus"><option value="registered">Registered</option><option value="loading">Loading</option><option value="in_transit">In transit</option><option value="at_checkpoint">At checkpoint</option><option value="delivered">Delivered</option><option value="delayed">Delayed</option></select></div>
+            <div><label>Estimated delivery</label><input id="sDate" type="date"></div>
+            <div><label>Public update</label><input id="sNote"></div>
+          </div>
+          <button id="addShipment" class="gold">Save shipment</button>
+          <div class="tablewrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Tracking</th><th>Route</th><th>Vehicle</th><th>Status / Update</th><th>Current location</th><th>Save / Last update</th></tr>
+              </thead>
+              <tbody id="shipmentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-rates" class="hidden">
+          <h2>Shared route rates (ETB / quintal)</h2>
+          <div class="grid">
+            <div><label>Corridor</label><select id="rCorridor"><option value="djibouti">Ethiopia–Djibouti</option><option value="domestic">Domestic Ethiopia</option></select></div>
+            <div><label>Origin</label><input id="rOrigin"></div>
+            <div><label>Destination</label><input id="rDestination"></div>
+            <div><label>Rate ETB</label><input id="rRate" type="number" min="0"></div>
+          </div>
+          <button id="addRate">Add route rate</button>
+          <div class="tablewrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Corridor</th><th>Origin</th><th>Destination</th><th>ETB / Qtl</th><th>Active</th></tr>
+              </thead>
+              <tbody id="ratesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-documents" class="hidden">
+          <div class="sec-head">
+            <h2>Vehicle &amp; Driver Document Expiry</h2>
+            <button type="button" class="excel" onclick="exportTableToExcel('docTableBody', 'DEME_Documents', ['Plate','Driver','Document','Doc #','Expiry Date','Days Left','Status'])">Export to Excel</button>
+          </div>
+          <form id="docForm">
+            <div class="grid">
+              <div><label>Plate number</label><input id="docPlate" placeholder="e.g. ET-3-29807" required></div>
+              <div><label>Driver name</label><input id="docDriver" placeholder="Driver name"></div>
+              <div>
+                <label>Document type</label>
+                <select id="docType" required>
+                  <option value="bolo">Annual Inspection (ቦሎ)</option>
+                  <option value="insurance">Insurance (ኢንሹራንስ)</option>
+                  <option value="cargo_permit">Transport Permit (ፍቃድ)</option>
+                  <option value="license">Driver License (መንጃ ፍቃድ)</option>
+                </select>
+              </div>
+              <div><label>Doc / Policy #</label><input id="docNumber" placeholder="Policy or receipt #"></div>
+              <div><label>Expiry date</label><input id="docExpiry" type="date" required></div>
+            </div>
+            <button type="submit">Save document</button>
+          </form>
+          <div class="tablewrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Plate</th><th>Driver</th><th>Document</th><th>Doc #</th><th>Expiry Date</th><th>Days Left</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="docTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tab-expenses" class="hidden">
+          <div class="sec-head">
+            <h2>Trip Expense &amp; Net Profit Tracker</h2>
+            <button type="button" class="excel" onclick="exportTableToExcel('expensesBody', 'DEME_Trip_Profit', ['Date','Plate','Route','Revenue','Total Cost','Net Profit','Margin %'])">Export to Excel</button>
+          </div>
+
+          <div class="grid" style="margin-bottom:16px">
+            <div class="panel"><div class="muted">Total Freight Revenue</div><div id="totalRevenue" class="stat">0</div></div>
+            <div class="panel"><div class="muted">Total Trip Expenses</div><div id="totalExpenses" class="stat">0</div></div>
+            <div class="panel"><div class="muted">Net Profit (ETB)</div><div id="totalProfit" class="stat">0</div></div>
+          </div>
+
+          <form id="expenseForm">
+            <div class="grid">
+              <div><label>Date</label><input id="eDate" type="date" required></div>
+              <div><label>Plate number</label><input id="ePlate" placeholder="e.g. ET-3 A29807" required></div>
+              <div><label>Route</label><input id="eRoute" placeholder="Djibouti → Adama" required></div>
+              <div><label>Freight revenue (ETB)</label><input id="eRevenue" type="number" step="0.01" min="0" required></div>
+              <div><label>Fuel (ETB)</label><input id="eFuel" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Driver per diem (ETB)</label><input id="ePerDiem" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Garage / Repair (ETB)</label><input id="eGarage" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Commission (ETB)</label><input id="eCommission" type="number" step="0.01" min="0" value="0"></div>
+              <div><label>Other cost (ETB)</label><input id="eOther" type="number" step="0.01" min="0" value="0"></div>
+            </div>
+            <button type="submit" class="gold">Save trip record</button>
+          </form>
+
+          <div class="tablewrap" style="margin-top:18px">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Plate</th><th>Route</th><th>Revenue</th><th>Total Cost</th><th>Net Profit</th><th>Margin %</th><th>Action</th></tr>
+              </thead>
+              <tbody id="expensesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <p id="actionMsg" class="muted"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="printSheet" class="hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./assets/js/supabase-config.js"></script>
+  <script src="./assets/js/admin.js"></script>
+  <script>
+    function exportTableToExcel(tbodyId, filePrefix, headers) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody || tbody.rows.length === 0) {
+        alert("ወደ Excel የሚወርድ መረጃ የለም (No data available to export).");
+        return;
+      }
+      const csvRows = [];
+      csvRows.push(headers.map(h => '"' + h.replace(/"/g, '""') + '"').join(','));
+
+      for (const row of tbody.rows) {
+        const rowData = [];
+        for (let i = 0; i < headers.length; i++) {
+          const cell = row.cells[i];
+          if (!cell) {
+            rowData.push('""');
+            continue;
+          }
+          const sel = cell.querySelector('select');
+          const inp = cell.querySelector('input');
+          let text = '';
+          if (sel) {
+            text = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : sel.value;
+          } else if (inp) {
+            text = inp.value;
+          } else {
+            text = cell.innerText.replace(/\s+/g, ' ').trim();
+          }
+          rowData.push('"' + text.replace(/"/g, '""') + '"');
+        }
+        csvRows.push(rowData.join(','));
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const blob = new Blob(["\uFEFF" + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${filePrefix}_${today}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    (function () {
+      const cfg = window.DEME_SUPABASE_CONFIG || {};
+      if (!window.supabase || !cfg.url || !cfg.anonKey) return;
+      const db = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+      const DOC_LABELS = {
+        bolo: 'Annual Inspection (ቦሎ)',
+        insurance: 'Insurance (ኢንሹራንስ)',
+        cargo_permit: 'Transport Permit (ፍቃድ)',
+        license: 'Driver License (መንጃ ፍቃድ)',
+        other: 'Other'
+      };
+
+      function escapeHtml(v) {
+        return String(v ?? '').replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      function fmtETB(n) {
+        return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function nextWaybillRef() {
+        const key = 'deme_waybill_seq';
+        const next = Number(localStorage.getItem(key) || '0') + 1;
+        localStorage.setItem(key, String(next));
+        return 'DMT-' + String(next).padStart(4, '0');
+      }
+
+      window.printWaybill = function (docData) {
+        const sheet = document.getElementById('printSheet');
+        if (!sheet) return;
+        const refNo = docData.ref || nextWaybillRef();
+        const now = new Date().toLocaleString();
+
+        const mergedFields = {
+          'Driver Name': docData.driverName || 'አና',
+          'Driver Phone': docData.driverPhone || '-',
+          ...(docData.fields || {})
+        };
+
+        const rowsHtml = Object.entries(mergedFields).map(([label, val]) =>
+          `<tr><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0"><strong>${escapeHtml(label)}</strong></td><td style="padding:8px 10px;border-bottom:1px solid #e2e8f0">${escapeHtml(val || '-')}</td></tr>`
+        ).join('');
+
+        sheet.innerHTML = `
+          <div style="border:2px solid #0b253c;border-radius:12px;overflow:hidden;max-width:780px;margin:auto;background:#fff">
+            <div style="background:#0b253c;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:4px solid #f39c12">
+              <div>
+                <div style="font-size:20px;font-weight:800;letter-spacing:.4px">DEME TRANSPORT</div>
+                <div style="color:#fde68a;font-size:14px;font-weight:700;margin-top:2px">ደሜ ድንበር ተሻጋሪ የደረቅ ጭነት የግል ትራንስፖርት</div>
+                <div style="color:#cbd5e1;font-size:12px;margin-top:2px">${escapeHtml(docData.subtitle || 'Freight Waybill & Settlement Statement')}</div>
+              </div>
+              <svg width="88" height="44" viewBox="0 0 88 44" fill="none" aria-hidden="true">
+                <rect x="2" y="10" width="52" height="22" rx="3" fill="#f39c12"/>
+                <path d="M56 16h16l10 10v6H56V16z" fill="#ffffff"/>
+                <circle cx="20" cy="35" r="5" fill="#0b253c" stroke="#f39c12" stroke-width="2"/>
+                <circle cx="42" cy="35" r="5" fill="#0b253c" stroke="#f39c12" stroke-width="2"/>
+                <circle cx="70" cy="35" r="5" fill="#0b253c" stroke="#f39c12" stroke-width="2"/>
+              </svg>
+            </div>
+            <div style="background:#f8fafc;padding:9px 22px;border-bottom:1px solid #e2e8f0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#334155">
+              <span><strong>Tel:</strong> 0967555552 / 0967555557</span>
+              <span><strong>Email:</strong> demetransport20@gmail.com</span>
+              <span><strong>Location:</strong> Adama, Ethiopia</span>
+              <span><strong>Web:</strong> demetransport.com</span>
+              <span><strong>Ref No:</strong> <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-weight:800">${escapeHtml(refNo)}</span></span>
+            </div>
+            <div style="padding:18px 22px">
+              <div style="font-size:12px;color:#64748b;margin-bottom:10px;text-align:right">Printed: ${escapeHtml(now)}</div>
+              <table style="width:100%;border-collapse:collapse;font-size:14px">${rowsHtml}</table>
+              <div style="margin-top:28px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#475569">
+                <div>Dispatcher Signature: ____________________</div>
+                <div>Driver / Receiver (${escapeHtml(docData.driverName || 'አና')}): ____________________</div>
+              </div>
+            </div>
+          </div>
+        `;
+        sheet.classList.remove('hidden');
+        window.print();
+        setTimeout(() => sheet.classList.add('hidden'), 500);
+      };
+
+      function attachShipmentPdfButtons() {
+        const tbody = document.getElementById('shipmentsBody');
+        if (!tbody) return;
+        for (const row of tbody.rows) {
+          if (row.dataset.pdfAdded) continue;
+          const lastCell = row.cells[row.cells.length - 1];
+          if (!lastCell) continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ghost';
+          btn.style.marginLeft = '6px';
+          btn.style.padding = '6px 10px';
+          btn.style.fontSize = '12px';
+          btn.textContent = 'PDF';
+          btn.addEventListener('click', () => {
+            const cells = row.cells;
+            const statusSel = cells[3]?.querySelector('select');
+            const locInp = cells[4]?.querySelector('input');
+            const driverName = prompt('የሹፌር ስም:', 'አና') || 'አና';
+            const driverPhone = prompt('የሹፌር ስልክ ቁጥር:', '') || '-';
+            window.printWaybill({
+              ref: nextWaybillRef(),
+              driverName,
+              driverPhone,
+              subtitle: 'Freight Waybill / Dispatch Receipt',
+              fields: {
+                'Tracking Code': cells[0]?.innerText.trim(),
+                'Route': cells[1]?.innerText.trim(),
+                'Vehicle Plate': cells[2]?.innerText.trim(),
+                'Status / Update': statusSel ? statusSel.value : cells[3]?.innerText.trim(),
+                'Current Location': locInp ? locInp.value : cells[4]?.innerText.trim()
+              }
+            });
+          });
+          lastCell.appendChild(btn);
+          row.dataset.pdfAdded = '1';
+        }
+      }
+
+      const shipmentsBody = document.getElementById('shipmentsBody');
+      if (shipmentsBody) {
+        new MutationObserver(attachShipmentPdfButtons).observe(shipmentsBody, { childList: true });
+      }
+
+      function daysUntil(dateStr) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(dateStr + 'T00:00:00');
+        return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      }
+
+      function statusBadge(days) {
+        if (days < 0) return '<span class="badge badge-expired">Expired</span>';
+        if (days <= 15) return '<span class="badge badge-urgent">Urgent</span>';
+        if (days <= 30) return '<span class="badge badge-soon">Due Soon</span>';
+        return '<span class="badge badge-valid">Valid</span>';
+      }
+
+      async function loadDocuments() {
+        const { data: { session } } = await db.auth.getSession();
+        if (!session) return;
+
+        const { data, error } = await db
+          .from('fleet_documents')
+          .select('*')
+          .order('expiry_date', { ascending: true });
+
+        if (error) {
+          console.warn('Documents load error:', error);
+          return;
+        }
+
+        const rows = data || [];
+        const tbody = document.getElementById('docTableBody');
+        const banner = document.getElementById('docExpiryBanner');
+        const summary = document.getElementById('docExpirySummary');
+        const countEl = document.getElementById('docAlertCount');
+
+        const alerts = rows.filter(r => daysUntil(r.expiry_date) <= 30);
+        const expiredCount = alerts.filter(r => daysUntil(r.expiry_date) < 0).length;
+        const dueCount = alerts.length - expiredCount;
+
+        if (countEl) countEl.textContent = String(alerts.length);
+        if (banner && summary) {
+          if (alerts.length) {
+            summary.textContent = ` ${expiredCount} expired, ${dueCount} expiring within 30 days.`;
+            banner.classList.remove('hidden');
+          } else {
+            banner.classList.add('hidden');
+          }
+        }
+
+        if (!tbody) return;
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No documents recorded yet.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(r => {
+          const d = daysUntil(r.expiry_date);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(r.plate_number)}</strong></td>
+              <td>${escapeHtml(r.driver_name || '-')}</td>
+              <td>${escapeHtml(DOC_LABELS[r.doc_type] || r.doc_type)}</td>
+              <td>${escapeHtml(r.doc_number || '-')}</td>
+              <td>${escapeHtml(r.expiry_date)}</td>
+              <td>${d < 0 ? `${Math.abs(d)}d ago` : `${d}d`}</td>
+              <td>${statusBadge(d)}</td>
+              <td><button type="button" class="danger" onclick="deleteFleetDoc('${escapeHtml(r.id)}')">Delete</button></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.deleteFleetDoc = async function (id) {
+        const { error } = await db.from('fleet_documents').delete().eq('id', id);
+        const msg = document.getElementById('actionMsg');
+        if (!error) {
+          if (msg) { msg.textContent = 'Document deleted.'; msg.className = 'ok'; }
+          loadDocuments();
+        } else if (msg) {
+          msg.textContent = 'Could not delete document: ' + error.message;
+          msg.className = 'error';
+        }
+      };
+
+      const docForm = document.getElementById('docForm');
+      if (docForm) {
+        docForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = {
+            plate_number: document.getElementById('docPlate').value.trim(),
+            driver_name: document.getElementById('docDriver').value.trim() || null,
+            doc_type: document.getElementById('docType').value,
+            doc_number: document.getElementById('docNumber').value.trim() || null,
+            expiry_date: document.getElementById('docExpiry').value
+          };
+          const { error } = await db.from('fleet_documents').insert(payload);
+          const msg = document.getElementById('actionMsg');
+          if (!error) {
+            docForm.reset();
+            if (msg) { msg.textContent = 'Document saved.'; msg.className = 'ok'; }
+            loadDocuments();
+          } else if (msg) {
+            msg.textContent = 'Could not save document: ' + error.message;
+            msg.className = 'error';
+          }
+        });
+      }
+
+      function calcTripMetrics(r) {
+        const rev = Number(r.freight_revenue || 0);
+        const cost =
+          Number(r.fuel_cost || 0) +
+          Number(r.driver_per_diem || 0) +
+          Number(r.garage_cost || 0) +
+          Number(r.commission_cost || 0) +
+          Number(r.other_cost || 0);
+        const profit = rev - cost;
+        const margin = rev > 0 ? ((profit / rev) * 100).toFixed(1) + '%' : '0.0%';
+        return { rev, cost, profit, margin };
+      }
+
+      window.printTripPdf = function (payload) {
+        const driverName = prompt('የሹፌር ስም:', 'አና') || 'አና';
+        const driverPhone = prompt('የሹፌር ስልክ ቁጥር:', '') || '-';
+        window.printWaybill({
+          ref: nextWaybillRef(),
+          driverName,
+          driverPhone,
+          subtitle: 'Trip Profit & Settlement Statement',
+          fields: payload
+        });
+      };
+
+      async function loadExpenses() {
+        const { data: { session } } = await db.auth.getSession();
+        if (!session) return;
+
+        const { data, error } = await db
+          .from('trip_expenses')
+          .select('*')
+          .order('trip_date', { ascending: false });
+
+        if (error) {
+          console.warn('Expenses load error:', error);
+          return;
+        }
+
+        const rows = data || [];
+        const tbody = document.getElementById('expensesBody');
+        let sumRev = 0, sumCost = 0, sumProfit = 0;
+
+        if (!tbody) return;
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No trip records yet.</td></tr>';
+        } else {
+          tbody.innerHTML = rows.map(r => {
+            const m = calcTripMetrics(r);
+            sumRev += m.rev;
+            sumCost += m.cost;
+            sumProfit += m.profit;
+            const profitColor = m.profit >= 0 ? '#065f46' : '#991b1b';
+            return `
+              <tr>
+                <td>${escapeHtml(r.trip_date)}</td>
+                <td><strong>${escapeHtml(r.plate_number)}</strong></td>
+                <td>${escapeHtml(r.route)}</td>
+                <td>${fmtETB(m.rev)}</td>
+                <td>${fmtETB(m.cost)}</td>
+                <td style="font-weight:700;color:${profitColor}">${fmtETB(m.profit)}</td>
+                <td>${m.margin}</td>
+                <td>
+                  <button type="button" class="ghost" style="padding:6px 10px;font-size:12px" onclick='printTripPdf(${JSON.stringify({
+                    'Trip Date': r.trip_date,
+                    'Vehicle Plate': r.plate_number,
+                    'Route': r.route,
+                    'Freight Revenue (ETB)': fmtETB(m.rev),
+                    'Total Expenses (ETB)': fmtETB(m.cost),
+                    'Net Profit (ETB)': fmtETB(m.profit),
+                    'Profit Margin': m.margin
+                  })})'>PDF</button>
+                  <button type="button" class="danger" onclick="deleteTripExpense('${escapeHtml(r.id)}')">Delete</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        const revEl = document.getElementById('totalRevenue');
+        const expEl = document.getElementById('totalExpenses');
+        const profEl = document.getElementById('totalProfit');
+        if (revEl) revEl.textContent = fmtETB(sumRev);
+        if (expEl) expEl.textContent = fmtETB(sumCost);
+        if (profEl) {
+          profEl.textContent = fmtETB(sumProfit);
+          profEl.style.color = sumProfit >= 0 ? '#065f46' : '#991b1b';
+        }
+      }
+
+      window.deleteTripExpense = async function (id) {
+        const { error } = await db.from('trip_expenses').delete().eq('id', id);
+        const msg = document.getElementById('actionMsg');
+        if (!error) {
+          if (msg) { msg.textContent = 'Trip record deleted.'; msg.className = 'ok'; }
+          loadExpenses();
+        } else if (msg) {
+          msg.textContent = 'Could not delete trip record: ' + error.message;
+          msg.className = 'error';
+        }
+      };
+
+      const expenseForm = document.getElementById('expenseForm');
+      if (expenseForm) {
+        expenseForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = {
+            trip_date: document.getElementById('eDate').value,
+            plate_number: document.getElementById('ePlate').value.trim(),
+            route: document.getElementById('eRoute').value.trim(),
+            freight_revenue: Number(document.getElementById('eRevenue').value || 0),
+            fuel_cost: Number(document.getElementById('eFuel').value || 0),
+            driver_per_diem: Number(document.getElementById('ePerDiem').value || 0),
+            garage_cost: Number(document.getElementById('eGarage').value || 0),
+            commission_cost: Number(document.getElementById('eCommission').value || 0),
+            other_cost: Number(document.getElementById('eOther').value || 0)
+          };
+          const { error } = await db.from('trip_expenses').insert(payload);
+          const msg = document.getElementById('actionMsg');
+          if (!error) {
+            expenseForm.reset();
+            if (msg) { msg.textContent = 'Trip record saved.'; msg.className = 'ok'; }
+            loadExpenses();
+          } else if (msg) {
+            msg.textContent = 'Could not save trip record: ' + error.message;
+            msg.className = 'error';
+          }
+        });
+      }
+
+      document.querySelectorAll('.tabs button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          const docTab = document.getElementById('tab-documents');
+          const expTab = document.getElementById('tab-expenses');
+
+          if (docTab) docTab.classList.toggle('hidden', target !== 'documents');
+          if (expTab) expTab.classList.toggle('hidden', target !== 'expenses');
+
+          if (target === 'documents' || target === 'expenses') {
+            document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+            ['tab-inquiries', 'tab-vehicles', 'tab-shipments', 'tab-rates'].forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.classList.add('hidden');
+            });
+            if (target === 'documents') loadDocuments();
+            if (target === 'expenses') loadExpenses();
+          }
+        });
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        attachShipmentPdfButtons();
+        loadDocuments();
+        loadExpenses();
+        db.auth.onAuthStateChange((_event, session) => {
+          if (session) {
+            loadDocuments();
+            loadExpenses();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
