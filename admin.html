@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DEME Transport | Admin</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -326,7 +327,10 @@
     (function () {
       const cfg = window.DEME_SUPABASE_CONFIG || {};
       if (!window.supabase || !cfg.url || !cfg.anonKey) return;
-      const db = window.supabase.createClient(cfg.url, cfg.anonKey);
+      window.demeSupabaseClient =
+        window.demeSupabaseClient ||
+        window.supabase.createClient(cfg.url, cfg.anonKey);
+      const db = window.demeSupabaseClient;
 
       const IDLE_LIMIT_MS = 10 * 60 * 1000;
       let idleTimer = null;
