@@ -1,4 +1,1 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-Sitemap: https://demetransport.com/sitemap.xml
+
