@@ -87,7 +87,7 @@
       <label>Email</label>
       <input id="email" type="email" autocomplete="username">
       <label>Password</label>
-      <input id="password" type="password" autocomplete="current-password">
+      <input id="password" type="password" autocomplete="new-password">
       <button id="loginBtn" type="button">Sign in</button>
       <p id="loginMsg" class="muted"></p>
     </section>
@@ -278,8 +278,8 @@
   <div id="printSheet" class="hidden"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./assets/js/supabase-config.js"></script>
-  <script src="./assets/js/admin.js"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./admin.js"></script>
   <script>
     function exportTableToExcel(tbodyId, filePrefix, headers) {
       const tbody = document.getElementById(tbodyId);
@@ -327,6 +327,24 @@
       const cfg = window.DEME_SUPABASE_CONFIG || {};
       if (!window.supabase || !cfg.url || !cfg.anonKey) return;
       const db = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+      const IDLE_LIMIT_MS = 10 * 60 * 1000;
+      let idleTimer = null;
+
+      function resetIdleTimer() {
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(async () => {
+          const { data: { session } } = await db.auth.getSession();
+          if (session) {
+            await db.auth.signOut();
+            window.location.reload();
+          }
+        }, IDLE_LIMIT_MS);
+      }
+
+      ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, resetIdleTimer, { passive: true });
+      });
 
       const DOC_LABELS = {
         bolo: 'Annual Inspection (ቦሎ)',
@@ -710,11 +728,13 @@
       });
 
       document.addEventListener('DOMContentLoaded', () => {
+        resetIdleTimer();
         attachShipmentPdfButtons();
         loadDocuments();
         loadExpenses();
         db.auth.onAuthStateChange((_event, session) => {
           if (session) {
+            resetIdleTimer();
             loadDocuments();
             loadExpenses();
           }
